@@ -1,0 +1,4178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ปรวรรษ &amp; ครินทร์ธร — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Trirong:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#36422c;
+    --navy-deep:#222a18;
+    --sky:#c47d92;
+    --sky-soft:#e2b4c1;
+    --gold:#c9a84c;
+    --gold-soft:#e6cf8b;
+    --gold-deep:#9c7f30;
+    --cream:#fdfaf6;
+    --cream-warm:#f5ecd9;
+    --ink:#29251f;
+    --serif:'Cormorant Garamond', serif;
+    --thai:'Sarabun', sans-serif;
+    --script:'Dancing Script', cursive;
+    --maxw:480px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--thai);
+    background:var(--cream);
+    color:#8c7882;
+    overflow-x:hidden;
+    line-height:2;
+    min-height:100vh;
+  }
+
+  /* Page Frame */
+  .app{
+    max-width:var(--maxw);
+    margin:0 auto;
+    position:relative;
+    background:var(--cream);
+    box-shadow:0 0 60px rgba(54,66,44,0.15);
+    overflow:hidden;
+    min-height:100vh;
+  }
+
+  /* ============ AURORA BACKGROUND ============ */
+  .aurora{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .aurora-blob{
+    position:absolute;
+    width:60vmin;
+    height:60vmin;
+    border-radius:50%;
+    filter:blur(70px);
+    opacity:0.45;
+    mix-blend-mode:screen;
+    will-change:transform;
+  }
+  .aurora-blob.b1{background:radial-gradient(circle,#c47d92,transparent 70%);top:-10%;left:-10%;animation:drift1 22s ease-in-out infinite}
+  .aurora-blob.b2{background:radial-gradient(circle,#c9a84c,transparent 70%);bottom:-15%;right:-10%;animation:drift2 28s ease-in-out infinite}
+  .aurora-blob.b3{background:radial-gradient(circle,#36422c,transparent 70%);top:40%;left:30%;animation:drift3 25s ease-in-out infinite;opacity:0.35}
+  .aurora-blob.b4{background:radial-gradient(circle,#e2b4c1,transparent 70%);bottom:30%;left:-15%;animation:drift4 30s ease-in-out infinite}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20vw,15vh) scale(1.15)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-15vw,-10vh) scale(0.9)}}
+  @keyframes drift3{0%,100%{transform:translate(0,0)}33%{transform:translate(-10vw,10vh)}66%{transform:translate(15vw,-8vh)}}
+  @keyframes drift4{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(25vw,-12vh) scale(1.05)}}
+
+  /* ============ PETAL CANVAS ============ */
+  #petals{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+  }
+  /* Film grain texture overlay */
+  .grain{
+    position:fixed;inset:-20%;z-index:1;pointer-events:none;
+    opacity:0.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:160px 160px;
+    animation:grain-shift 7s steps(6) infinite;
+  }
+  @keyframes grain-shift{
+    0%{transform:translate(0,0)}16%{transform:translate(-6px,4px)}33%{transform:translate(5px,-7px)}50%{transform:translate(-4px,6px)}66%{transform:translate(7px,3px)}83%{transform:translate(-5px,-4px)}100%{transform:translate(0,0)}
+  }
+
+  /* ============ COVER ============ */
+  .cover{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:
+      radial-gradient(120% 78% at 50% 40%, rgba(196,125,146,0.22) 0%, rgba(74,90,53,0.12) 32%, transparent 62%),
+      radial-gradient(86% 56% at 50% 38%, rgba(201,168,76,0.20) 0%, transparent 56%),
+      linear-gradient(180deg,#1e2a17 0%, #16210f 46%, #0a1007 100%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    transition:opacity 1s ease, visibility 1s ease;
+  }
+  .cover.gone{opacity:0;visibility:hidden;pointer-events:none}
+
+  /* ===== CINEMATIC LANDING LAYERS ===== */
+  .cover-vignette{
+    position:absolute;inset:0;pointer-events:none;z-index:1;
+    background:radial-gradient(122% 100% at 50% 42%, transparent 36%, rgba(6,10,5,0.5) 76%, rgba(4,7,3,0.86) 100%);
+  }
+  .cover-glow{
+    position:absolute;left:50%;top:42%;
+    width:140vmin;height:140vmin;max-width:760px;max-height:760px;
+    transform:translate(-50%,-50%);
+    pointer-events:none;z-index:0;
+    background:radial-gradient(circle,rgba(230,207,139,0.30) 0%, rgba(196,125,146,0.15) 26%, transparent 60%);
+    filter:blur(8px);
+    animation:cover-focal 6s ease-in-out infinite;
+  }
+  @keyframes cover-focal{
+    0%,100%{opacity:0.7;transform:translate(-50%,-50%) scale(1)}
+    50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}
+  }
+  .cover-bokeh{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .cover-bokeh .bk{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, rgba(230,207,139,0.5), rgba(201,168,76,0.12) 60%, transparent 72%);
+    filter:blur(2px);opacity:0.5;
+    animation:bokeh-drift 20s ease-in-out infinite;
+  }
+  .cover-bokeh .bk.k1{width:58px;height:58px;left:11%;top:22%;animation-duration:21s}
+  .cover-bokeh .bk.k2{width:32px;height:32px;left:80%;top:17%;animation-duration:25s;animation-delay:-4s}
+  .cover-bokeh .bk.k3{width:78px;height:78px;left:85%;top:66%;animation-duration:28s;animation-delay:-9s;opacity:0.32}
+  .cover-bokeh .bk.k4{width:22px;height:22px;left:17%;top:72%;animation-duration:23s;animation-delay:-6s}
+  .cover-bokeh .bk.k5{width:44px;height:44px;left:50%;top:82%;animation-duration:26s;animation-delay:-13s;opacity:0.4}
+  .cover-bokeh .bk.k6{width:28px;height:28px;left:65%;top:33%;animation-duration:19s;animation-delay:-3s}
+  .cover-bokeh .bk.k7{width:52px;height:52px;left:5%;top:50%;animation-duration:29s;animation-delay:-11s;opacity:0.28}
+  @keyframes bokeh-drift{
+    0%,100%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(14px,-22px) scale(1.12)}
+  }
+
+  /* ===== ENVELOPE — opening reactions & decorations ===== */
+  .env-glow{
+    position:absolute;left:50%;top:54%;
+    width:160%;height:160%;
+    transform:translate(-50%,-50%) scale(0.55);
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(255,238,196,0.55) 0%, rgba(230,207,139,0.28) 28%, transparent 62%);
+    opacity:0;pointer-events:none;z-index:0;
+    transition:opacity 1.4s ease, transform 1.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .envelope.open .env-glow{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
+
+  /* ENVELOPE FRONT BODY — the masking / clipping layer.
+     Covers the lower pocket of the envelope. The card lives BEHIND this (z2 < z3)
+     and is only ever revealed as it physically rises above this pocket's top edge.
+     This layer must always stay in front of the card. */
+  .env-front{
+    position:absolute;
+    left:-1px;right:-1px;
+    top:37%;            /* pocket opening line — card emerges from here */
+    bottom:-1px;
+    background:linear-gradient(165deg,#f4dde3 0%, #ecccd4 50%, #e1b3bf 100%);
+    clip-path:polygon(0 0, 50% 11%, 100% 0, 100% 100%, 0 100%); /* shallow V — folded front flaps meeting at centre */
+    border-radius:0 0 4px 4px;
+    z-index:3;
+    box-shadow:inset 0 10px 18px rgba(255,255,255,0.4), inset 0 -12px 24px rgba(120,60,75,0.14);
+  }
+  /* paper lip highlight along the opening edge */
+  .env-front::before{
+    content:'';position:absolute;left:0;right:0;top:0;height:14%;
+    clip-path:polygon(0 0, 50% 78%, 100% 0, 100% 100%, 0 100%);
+    background:linear-gradient(180deg,rgba(255,255,255,0.65),rgba(255,255,255,0));
+    pointer-events:none;
+  }
+  .env-front::after{
+    content:'';position:absolute;inset:0;
+    clip-path:polygon(0 0, 50% 11%, 100% 0, 100% 100%, 0 100%);
+    background:
+      linear-gradient(64deg,transparent 49.2%, rgba(150,80,95,0.18) 50%, transparent 50.8%),
+      linear-gradient(-64deg,transparent 49.2%, rgba(150,80,95,0.18) 50%, transparent 50.8%);
+    opacity:0.6;
+    pointer-events:none;
+  }
+  .env-ribbon{
+    position:absolute;top:37%;bottom:0;left:50%;width:30px;
+    transform:translateX(-50%);
+    background:linear-gradient(90deg,rgba(156,127,48,0),rgba(201,168,76,0.85) 22%,rgba(246,228,160,0.95) 50%,rgba(201,168,76,0.85) 78%,rgba(156,127,48,0));
+    box-shadow:0 0 10px rgba(201,168,76,0.4);
+    z-index:3;opacity:0.9;
+    transition:transform 1.4s ease;
+  }
+  .env-ribbon::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent,rgba(255,255,255,0.28) 50%,transparent);
+    opacity:0.5;
+  }
+  .envelope.open .env-ribbon{transform:translateX(-50%) scaleY(1.04)}
+  .env-floral{
+    position:absolute;font-size:22px;opacity:0.3;z-index:4;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,0.25)) saturate(0.8);
+    transition:opacity 0.9s ease, transform 1.2s ease;
+  }
+  .env-floral.fl{top:-12px;left:-8px;transform:rotate(-25deg)}
+  .env-floral.fr{top:-12px;right:-8px;transform:rotate(25deg) scaleX(-1)}
+  .envelope.open .env-floral{opacity:0.5}
+
+  .env-butterfly{
+    position:absolute;font-size:22px;z-index:7;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    transition:transform 1.8s cubic-bezier(0.3,0.6,0.2,1), opacity 1.8s ease;
+    animation:flutter 1.5s ease-in-out infinite;
+  }
+  .env-butterfly.b1{top:-24px;left:6%;animation-delay:0s}
+  .env-butterfly.b2{top:28%;right:-22px;font-size:18px;animation-delay:0.4s}
+  .env-butterfly.b3{bottom:-10px;left:16%;font-size:16px;animation-delay:0.8s}
+  @keyframes flutter{
+    0%,100%{transform:translateY(0) rotate(-6deg) scaleX(1)}
+    50%{transform:translateY(-6px) rotate(6deg) scaleX(0.8)}
+  }
+  .envelope.open .env-butterfly{animation:none}
+  .envelope.open .env-butterfly.b1{transform:translate(-94px,-128px) rotate(-30deg);opacity:0}
+  .envelope.open .env-butterfly.b2{transform:translate(118px,-74px) rotate(25deg);opacity:0}
+  .envelope.open .env-butterfly.b3{transform:translate(-74px,96px) rotate(-15deg);opacity:0}
+
+  .env-petal-up{
+    position:absolute;bottom:32%;width:10px;height:7px;border-radius:60% 60% 50% 50%;
+    background:linear-gradient(160deg,#f0d99a,#c47d92);
+    opacity:0;z-index:6;pointer-events:none;
+  }
+  .env-petal-up.p1{left:24%}
+  .env-petal-up.p2{left:42%}
+  .env-petal-up.p3{left:58%}
+  .env-petal-up.p4{left:70%}
+  .env-petal-up.p5{left:34%}
+  .envelope.open .env-petal-up{animation:petal-rise 2.8s ease-out forwards}
+  .envelope.open .env-petal-up.p2{animation-delay:0.2s}
+  .envelope.open .env-petal-up.p3{animation-delay:0.4s}
+  .envelope.open .env-petal-up.p4{animation-delay:0.15s}
+  .envelope.open .env-petal-up.p5{animation-delay:0.5s}
+  @keyframes petal-rise{
+    0%{opacity:0;transform:translateY(0) rotate(0) scale(0.8)}
+    18%{opacity:0.95}
+    100%{opacity:0;transform:translateY(-170px) translateX(22px) rotate(220deg) scale(1.1)}
+  }
+
+  .cover-stars{
+    position:absolute;
+    inset:0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8) 50%, transparent),
+      radial-gradient(1.2px 1.2px at 70% 60%, rgba(255,255,255,0.7) 50%, transparent),
+      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.6) 50%, transparent),
+      radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.7) 50%, transparent),
+      radial-gradient(1px 1px at 10% 70%, rgba(255,255,255,0.5) 50%, transparent),
+      radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.6) 50%, transparent),
+      radial-gradient(1.2px 1.2px at 30% 50%, rgba(201,168,76,0.6) 50%, transparent),
+      radial-gradient(1px 1px at 90% 90%, rgba(255,255,255,0.5) 50%, transparent);
+    animation:twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:0.5}to{opacity:1}}
+
+  /* Corner floating emojis */
+  .cover-corner{
+    position:absolute;
+    font-size:38px;
+    opacity:0.85;
+    pointer-events:none;
+    filter:drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    animation:bob 4.5s ease-in-out infinite;
+  }
+  .cover-corner.tl{top:6%;left:6%;animation-delay:0s}
+  .cover-corner.tr{top:8%;right:6%;animation-delay:0.9s;font-size:34px}
+  .cover-corner.bl{bottom:12%;left:7%;animation-delay:1.8s;font-size:42px}
+  .cover-corner.br{bottom:10%;right:7%;animation-delay:2.7s;font-size:36px}
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-4deg)}
+    50%{transform:translateY(-14px) rotate(4deg)}
+  }
+
+  /* Sparkles orbiting envelope */
+  .cover-sparkles{
+    position:absolute;
+    top:50%;left:50%;
+    width:420px;height:420px;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+  }
+  .spark{
+    position:absolute;
+    top:50%;left:50%;
+    font-size:18px;
+    color:#ffe9a8;
+    text-shadow:0 0 8px rgba(255,233,168,0.9), 0 0 16px rgba(255,233,168,0.5);
+    transform-origin:0 0;
+    animation:orbit 14s linear infinite, spark-flicker 1.8s ease-in-out infinite alternate;
+  }
+  .spark.s2{animation-duration:18s, 2.4s;animation-delay:-3s, 0s;font-size:14px;color:#ffffff}
+  .spark.s3{animation-duration:22s, 2s;animation-delay:-7s, -0.5s;font-size:20px}
+  .spark.s4{animation-duration:16s, 2.6s;animation-delay:-10s, -1s;font-size:12px;color:#ffffff}
+  .spark.s5{animation-duration:20s, 2.2s;animation-delay:-5s, -1.5s;font-size:16px}
+  @keyframes orbit{
+    from{transform:rotate(0) translateX(180px) rotate(0)}
+    to{transform:rotate(360deg) translateX(180px) rotate(-360deg)}
+  }
+  @keyframes spark-flicker{
+    from{opacity:0.4}to{opacity:1}
+  }
+
+  .cover-inner{
+    position:relative;
+    text-align:center;
+    color:#ffffff;
+    padding:24px;
+    z-index:2;
+    opacity:1;
+    animation:cover-rise 1.1s ease-out;
+  }
+  @keyframes cover-rise{from{transform:translateY(18px)}to{transform:translateY(0)}}
+
+  .cover-eyebrow{
+    font-family:var(--serif);
+    font-style:italic;
+    color:#ffffff;
+    font-size:26px;
+    letter-spacing:0.5px;
+    margin-bottom:12px;
+    text-shadow:0 2px 16px rgba(0,0,0,0.45);
+  }
+  .cover-gold-divider{
+    width:65px;
+    height:2px;
+    margin:0 auto 20px;
+    background:linear-gradient(90deg,transparent,#c9a84c 30%,#e6cf8b 50%,#c9a84c 70%,transparent);
+    box-shadow:0 0 8px rgba(201,168,76,0.5);
+  }
+
+  /* Envelope */
+  .envelope{
+    position:relative;
+    width:320px;
+    height:200px;
+    margin:0 auto 22px;
+    cursor:pointer;
+    perspective:1200px;
+    max-width:80vw;
+  }
+  .env-body{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:linear-gradient(160deg,#faeef1 0%, #f1d9df 60%, #e4bcc6 100%);
+    border:2px solid #c47d92;
+    border-radius:4px;
+    box-shadow:
+      0 30px 60px rgba(34,42,24,0.35),
+      0 6px 16px rgba(34,42,24,0.2),
+      inset 0 0 30px rgba(255,255,255,0.4);
+    overflow:hidden;
+  }
+  .env-body::before{
+    content:'';
+    position:absolute;
+    inset:10px;
+    border:1px solid rgba(196,125,146,0.35);
+    border-radius:2px;
+    pointer-events:none;
+  }
+  /* Inner V crease lines */
+  .env-body::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(135deg,transparent 49.5%, rgba(196,125,146,0.25) 49.7%, rgba(196,125,146,0.25) 50.3%, transparent 50.5%),
+      linear-gradient(45deg,transparent 49.5%, rgba(196,125,146,0.25) 49.7%, rgba(196,125,146,0.25) 50.3%, transparent 50.5%);
+    background-size:200% 100%;
+    background-position:0 100%, 100% 100%;
+    background-repeat:no-repeat;
+    pointer-events:none;
+    opacity:0.7;
+  }
+  .env-flap{
+    position:absolute;
+    top:6px;
+    left:-1px;
+    width:calc(100% + 2px);
+    height:54%;
+    background:linear-gradient(165deg,#f8e7ec 0%, #efd0d8 55%, #e6bcc7 100%);
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    transform-origin:top center;
+    transition:transform 1.2s cubic-bezier(0.6,0.02,0.18,1);
+    z-index:5;
+    filter:drop-shadow(0 3px 5px rgba(34,42,24,0.2));
+  }
+  .env-flap::after{
+    content:'';position:absolute;inset:0;
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    background:linear-gradient(115deg,transparent 38%, rgba(255,255,255,0.5) 50%, transparent 62%);
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .envelope.open .env-flap{
+    transform:rotateX(178deg);
+    z-index:1;
+    transition:transform 1.2s cubic-bezier(0.6,0.02,0.18,1), z-index 0s linear 0.6s;
+  }
+  /* Wax seal sits at tip of flap */
+  .env-seal{
+    position:absolute;
+    top:calc(50% - 29px);
+    left:50%;
+    transform:translateX(-50%);
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 30%, rgba(255,255,255,0.35), transparent 42%),
+      radial-gradient(circle at 50% 60%, #9a2330 0%, #74161f 70%, #520f17 100%);
+    box-shadow:
+      0 4px 12px rgba(0,0,0,0.4),
+      inset 0 -4px 8px rgba(0,0,0,0.35),
+      inset 0 3px 5px rgba(255,255,255,0.22),
+      0 0 16px rgba(154,35,48,0.4);
+    z-index:6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:opacity 0.5s ease, transform 0.7s ease;
+  }
+  .env-seal::before{
+    content:'';position:absolute;inset:5px;border-radius:50%;
+    border:1px solid rgba(230,207,139,0.5);
+    box-shadow:inset 0 0 6px rgba(0,0,0,0.45);
+    pointer-events:none;
+  }
+  .seal-mono{
+    font-family:var(--serif);font-style:italic;font-weight:600;
+    font-size:20px;color:#e6cf8b;
+    text-shadow:0 1px 1px rgba(0,0,0,0.5), 0 0 6px rgba(230,207,139,0.4);
+    letter-spacing:0.5px;
+  }
+  .envelope.open .env-seal{
+    opacity:0;
+    transform:translateX(-50%) scale(0.5) rotate(40deg);
+  }
+  /* Letter card — starts fully hidden inside the envelope, behind the front body (z2 < z3).
+     It only ever translates upward; its z-index NEVER changes, so the front pocket
+     masks its lower part for the entire animation and it appears to slide out. */
+  .env-letter{
+    position:absolute;
+    left:14%;
+    right:14%;
+    top:42%;            /* below the front pocket opening (37%) → completely hidden at rest */
+    height:50%;
+    background:linear-gradient(180deg,#fffdf9 0%, #f6eddb 100%);
+    border:1px solid rgba(201,168,76,0.5);
+    border-top:3px solid #fffdf9;
+    border-radius:3px 3px 2px 2px;
+    z-index:2;
+    transform:translateY(0);
+    will-change:transform;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:var(--navy);
+    box-shadow:0 -2px 10px rgba(0,0,0,0.12);
+    padding:8px;
+  }
+  .envelope.open .env-letter{
+    /* single smooth rise — emerges from behind the front body. No z-index change. */
+    animation:letterRise 1.7s cubic-bezier(0.22,1,0.36,1) 0.75s forwards;
+  }
+  @keyframes letterRise{
+    0%  {transform:translateY(0);     box-shadow:0 -2px 10px rgba(0,0,0,0.12)}
+    72% {transform:translateY(-104%); box-shadow:0 16px 30px rgba(34,42,24,0.30), 0 -2px 10px rgba(0,0,0,0.10)}
+    100%{transform:translateY(-100%); box-shadow:0 16px 30px rgba(34,42,24,0.30), 0 -2px 10px rgba(0,0,0,0.10)}
+  }
+  .env-letter .pk{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:30px;
+    color:var(--navy);
+    line-height:1;
+  }
+  .env-letter .pk .amp{
+    font-family:var(--script);
+    color:var(--gold-deep);
+    font-size:32px;
+    padding:0 4px;
+  }
+  .env-letter .pk-date{
+    font-family:var(--thai);
+    font-size:9px;
+    color:var(--gold-deep);
+    letter-spacing:0.3em;
+    margin-top:8px;
+    text-transform:uppercase;
+  }
+
+  /* CTA button */
+  .open-btn{
+    background:linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+    backdrop-filter:blur(20px) saturate(1.2);
+    -webkit-backdrop-filter:blur(20px) saturate(1.2);
+    border:1px solid rgba(230,207,139,0.55);
+    color:#fdfaf6;
+    padding:16px 38px;
+    font-family:var(--thai);
+    font-weight:500;
+    font-size:15px;
+    letter-spacing:0.15em;
+    border-radius:50px;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+    margin-top:8px;
+    box-shadow:0 8px 32px rgba(201,168,76,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    animation:cta-breathe 3s ease-in-out infinite;
+  }
+  .open-btn::before{
+    content:'';position:absolute;top:0;left:-130%;width:58%;height:100%;
+    background:linear-gradient(115deg,transparent, rgba(246,228,160,0.55) 50%, transparent);
+    transform:skewX(-18deg);
+    animation:cta-sweep 4s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes cta-sweep{0%{left:-130%}55%,100%{left:170%}}
+  @keyframes cta-breathe{
+    0%,100%{box-shadow:0 8px 32px rgba(201,168,76,0.3), inset 0 1px 0 rgba(255,255,255,0.25)}
+    50%{box-shadow:0 10px 40px rgba(201,168,76,0.5), 0 0 22px rgba(230,207,139,0.4), inset 0 1px 0 rgba(255,255,255,0.35)}
+  }
+  .open-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 16px 40px rgba(201,168,76,0.45), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .open-btn:active{transform:scale(0.97)}
+  .open-btn .emoji{font-size:18px;display:inline-block;animation:rock 2.4s ease-in-out infinite}
+  @keyframes rock{
+    0%,100%{transform:rotate(-8deg)}
+    50%{transform:rotate(8deg)}
+  }
+
+  .cover-hint{
+    margin-top:18px;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:13px;
+    color:rgba(255,255,255,0.65);
+    letter-spacing:1px;
+  }
+
+  /* Curtain transition */
+  .curtain{
+    position:fixed;
+    top:0;
+    width:50%;
+    height:100vh;
+    background:linear-gradient(180deg,#222a18,#36422c);
+    z-index:99;
+    pointer-events:none;
+    transition:transform 1.4s cubic-bezier(0.76,0,0.24,1);
+  }
+  .curtain.left{left:0;border-right:1px solid var(--gold)}
+  .curtain.right{right:0;border-left:1px solid var(--gold)}
+  .curtain.left.open{transform:translateX(-100%)}
+  .curtain.right.open{transform:translateX(100%)}
+  .curtain::after{
+    content:'';
+    position:absolute;
+    top:0;bottom:0;
+    width:1px;
+    background:linear-gradient(180deg,transparent,var(--gold),transparent);
+    opacity:0.4;
+  }
+  .curtain.left::after{right:0}
+  .curtain.right::after{left:0}
+
+  /* ============ WAVE DIVIDERS ============ */
+  .wave-top{
+    position:absolute;
+    top:-1px;
+    left:0;right:0;
+    height:56px;
+    pointer-events:none;
+    line-height:0;
+    z-index:3;
+  }
+  .wave-top svg{display:block;width:100%;height:100%}
+  .wave-ornament{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 24px;
+    width:100%;
+    height:24px;
+    pointer-events:none;
+  }
+  .wave-ornament svg{width:80%;max-width:280px;height:100%;display:block}
+
+  /* ============ MAIN CONTENT ============ */
+  .content{
+    position:relative;
+    z-index:2;
+  }
+  .section{
+    padding:80px 28px;
+    position:relative;
+  }
+
+  /* Reveal animations */
+  .reveal{
+    opacity:0;
+    transform:translateY(40px);
+    filter:blur(8px);
+    transition:opacity 1.1s ease, transform 1.1s ease, filter 1.1s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0);
+  }
+  .stagger > *{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .stagger.in > *{opacity:1;transform:translateY(0)}
+  .stagger.in > *:nth-child(1){transition-delay:0.1s}
+  .stagger.in > *:nth-child(2){transition-delay:0.25s}
+  .stagger.in > *:nth-child(3){transition-delay:0.4s}
+  .stagger.in > *:nth-child(4){transition-delay:0.55s}
+  .stagger.in > *:nth-child(5){transition-delay:0.7s}
+  .stagger.in > *:nth-child(6){transition-delay:0.85s}
+
+  /* Ornament divider */
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:0 auto;
+    color:var(--gold);
+  }
+  .divider .line{
+    width:60px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold-deep),transparent);
+  }
+  .divider .diamond{
+    width:6px;height:6px;
+    background:var(--gold);
+    transform:rotate(45deg);
+  }
+  .divider .small{width:4px;height:4px;opacity:0.6}
+
+  /* ============ HERO ============ */
+  .hero{
+    text-align:center;
+    padding-top:100px;
+    padding-bottom:80px;
+    position:relative;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:30px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90%;
+    max-width:380px;
+    height:calc(100% - 60px);
+    border:1px solid rgba(201,168,76,0.25);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:'';
+    position:absolute;
+    top:42px;
+    left:50%;
+    transform:translateX(-50%);
+    width:calc(90% - 24px);
+    max-width:356px;
+    height:calc(100% - 84px);
+    border:1px solid rgba(201,168,76,0.15);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:var(--script);
+    color:var(--gold-deep);
+    font-size:26px;
+    margin-bottom:8px;
+  }
+  .hero-th-label{
+    font-family:var(--thai);
+    font-weight:500;
+    font-size:11px;
+    letter-spacing:0.2em;
+    color:var(--gold-deep);
+    margin-bottom:36px;
+    text-transform:uppercase;
+  }
+  .hero-photo{
+    position:relative;
+    z-index:1;
+    width:240px;
+    height:300px;
+    margin:0 auto 44px;
+  }
+  /* keep all hero text above the overhanging florals */
+  .hero-eyebrow,.hero-th-label,.hero-names,.hero-date-badge{
+    position:relative;
+    z-index:2;
+  }
+  .hero-photo .ring-outer{
+    position:absolute;
+    inset:0;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    border:1px dashed rgba(201,168,76,0.6);
+    animation:ring-spin 32s linear infinite;
+    pointer-events:none;
+  }
+  .hero-photo .ring-outer::after{
+    /* orbiting gold dot */
+    content:'';
+    position:absolute;
+    top:-5px;
+    left:50%;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--gold-soft), var(--gold) 60%, var(--gold-deep));
+    box-shadow:0 0 14px rgba(201,168,76,0.9), 0 0 4px rgba(253,250,246,0.6);
+    transform:translateX(-50%);
+  }
+  @keyframes ring-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .hero-photo .ring-inner{
+    position:absolute;
+    inset:14px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    border:3px solid #ffffff;
+    box-shadow:
+      0 0 0 1px rgba(201,168,76,0.4),
+      0 0 30px rgba(201,168,76,0.45),
+      0 20px 50px rgba(54,66,44,0.25),
+      inset 0 0 0 1px rgba(201,168,76,0.2);
+    overflow:hidden;
+  }
+  .hero-photo-inner{
+    position:absolute;
+    inset:17px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    overflow:hidden;
+  }
+  .hero-photo-inner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 25%;
+    display:block;
+  }
+  .hero-photo-inner::after{
+    /* diagonal shimmer sweep */
+    content:'';
+    position:absolute;
+    top:-50%;left:-60%;
+    width:60%;height:200%;
+    background:linear-gradient(115deg,
+      transparent 0%,
+      rgba(255,255,255,0) 40%,
+      rgba(255,255,255,0.35) 50%,
+      rgba(255,255,255,0) 60%,
+      transparent 100%);
+    transform:translateX(-100%) rotate(8deg);
+    animation:shimmer 4s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes shimmer{
+    0%{transform:translateX(-100%) rotate(8deg)}
+    60%,100%{transform:translateX(380%) rotate(8deg)}
+  }
+
+  /* ===== Watercolor florals framing the portrait =====
+     Oval wreath is the main frame; two focal bouquets drift in from the
+     sides as the page reveals, then everything settles into a gentle float. */
+  .hp-deco{
+    position:absolute;
+    pointer-events:none;
+    opacity:0;
+    will-change:transform,opacity;
+  }
+  .hp-deco img{display:block;width:100%;height:auto}
+  .hp-bob{display:block;will-change:transform}
+
+  /* oval wreath — centred on the portrait, blooms open as the page reveals */
+  .hp-wreath{
+    top:50%;left:50%;width:168%;z-index:6;
+    transform:translate(-50%,-54%) scale(0.92);
+  }
+  .hp-wreath img{filter:drop-shadow(0 11px 22px rgba(40,28,24,0.24))}
+  .hero-photo.in .hp-wreath{
+    opacity:1;transform:translate(-50%,-54%) scale(1);
+    transition:opacity 1.7s ease 0.25s, transform 1.9s cubic-bezier(0.2,0.8,0.25,1) 0.25s;
+  }
+  .hero-photo.in .hp-wreath .hp-bob{animation:hpSway 9s ease-in-out 2.1s infinite}
+
+  @keyframes hpSway{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(1deg)}}
+
+  .hero-names{
+    margin:0 0 20px;
+    font-family:var(--serif);
+  }
+  .hero-name{
+    display:block;
+    font-size:46px;
+    font-weight:500;
+    color:var(--navy);
+    line-height:1.05;
+    font-style:italic;
+    letter-spacing:0.5px;
+  }
+  .hero-name.th{
+    font-family:var(--thai);
+    font-style:normal;
+    font-size:22px;
+    font-weight:500;
+    color:var(--sky);
+    letter-spacing:0.05em;
+    margin-top:4px;
+  }
+  .hero-amp{
+    display:block;
+    font-family:var(--script);
+    font-size:64px;
+    color:var(--gold);
+    line-height:0.8;
+    margin:8px 0;
+    text-shadow:0 2px 12px rgba(201,168,76,0.3);
+  }
+  .hero-date-badge{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    margin-top:18px;
+    padding:18px 32px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(20px) saturate(1.1);
+    -webkit-backdrop-filter:blur(20px) saturate(1.1);
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:4px;
+    position:relative;
+    box-shadow:
+      0 8px 30px rgba(54,66,44,0.18),
+      inset 0 1px 0 rgba(255,255,255,0.4);
+    animation:badge-breathe 4s ease-in-out infinite;
+  }
+  @keyframes badge-breathe{
+    0%,100%{box-shadow:0 8px 30px rgba(54,66,44,0.18), 0 0 0 0 rgba(201,168,76,0.25), inset 0 1px 0 rgba(255,255,255,0.4)}
+    50%{box-shadow:0 8px 40px rgba(54,66,44,0.25), 0 0 30px 4px rgba(201,168,76,0.3), inset 0 1px 0 rgba(255,255,255,0.5)}
+  }
+  .hero-date-badge::before,.hero-date-badge::after{
+    content:'';
+    position:absolute;
+    width:10px;height:10px;
+    border:1px solid var(--gold);
+  }
+  .hero-date-badge::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+  .hero-date-badge::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+  .badge-day{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:14px;
+    color:var(--navy);
+  }
+  .badge-date{
+    font-family:var(--serif);
+    font-size:32px;
+    font-weight:500;
+    color:var(--navy-deep);
+    letter-spacing:4px;
+  }
+  .badge-date .dot{color:var(--gold);font-weight:300}
+  .badge-month{
+    font-family:var(--thai);
+    font-size:11px;
+    color:var(--gold-deep);
+    letter-spacing:6px;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+
+  /* ============ COUNTDOWN ============ */
+  .countdown-section{
+    background:
+      linear-gradient(180deg,transparent 0%, rgba(54,66,44,0.03) 50%, transparent 100%);
+    text-align:center;
+  }
+  .section-title{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:32px;
+    color:var(--navy);
+    font-weight:400;
+    margin-bottom:8px;
+    letter-spacing:0.02em;
+  }
+  .section-subtitle{
+    font-family:var(--thai);
+    font-size:11px;
+    color:var(--gold-deep);
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    margin-bottom:20px;
+    font-weight:500;
+  }
+  .countdown{
+    display:flex;
+    align-items:stretch;
+    justify-content:center;
+    gap:6px;
+    margin-top:36px;
+  }
+  .flip{
+    flex:1 1 0;
+    background:linear-gradient(180deg,#45562f 0%, #36422c 100%);
+    border:1px solid rgba(201,168,76,0.5);
+    border-radius:10px;
+    padding:18px 4px 12px;
+    color:var(--cream);
+    position:relative;
+    box-shadow:
+      0 0 20px rgba(196,125,146,0.4),
+      0 10px 24px rgba(34,42,24,0.35),
+      inset 0 1px 0 rgba(201,168,76,0.18),
+      inset 0 -10px 20px rgba(0,0,0,0.25);
+  }
+  .flip::before{
+    content:'';
+    position:absolute;
+    top:50%;
+    left:8px;right:8px;
+    height:1px;
+    background:rgba(0,0,0,0.45);
+    box-shadow:0 1px 0 rgba(201,168,76,0.18);
+  }
+  .flip-num{
+    font-family:var(--serif);
+    font-size:42px;
+    font-weight:500;
+    line-height:1;
+    color:var(--cream);
+    display:block;
+    min-height:46px;
+    perspective:200px;
+    overflow:hidden;
+    position:relative;
+    text-shadow:0 2px 12px rgba(196,125,146,0.4);
+    letter-spacing:1px;
+  }
+  .flip-num .digit{
+    display:inline-block;
+    transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .flip-num .digit.flip-anim{
+    animation:flipDown 0.6s ease;
+  }
+  @keyframes flipDown{
+    0%{transform:translateY(0) rotateX(0)}
+    50%{transform:translateY(-100%) rotateX(-90deg);opacity:0}
+    51%{transform:translateY(100%) rotateX(90deg);opacity:0}
+    100%{transform:translateY(0) rotateX(0);opacity:1}
+  }
+  .flip-label{
+    font-family:var(--thai);
+    font-size:9px;
+    letter-spacing:2px;
+    color:var(--sky-soft);
+    margin-top:10px;
+    text-transform:uppercase;
+    display:block;
+  }
+  .cd-sep{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:10px;
+    color:var(--gold);
+  }
+  .cd-sep span{
+    display:block;
+    width:4px;height:4px;
+    border-radius:50%;
+    background:var(--gold);
+    margin:3px 0;
+    box-shadow:0 0 8px rgba(201,168,76,0.7);
+    animation:cd-pulse 1.4s ease-in-out infinite;
+  }
+  .cd-sep span:nth-child(2){animation-delay:0.4s}
+  @keyframes cd-pulse{
+    0%,100%{opacity:0.25;transform:scale(0.8)}
+    50%{opacity:1;transform:scale(1.15)}
+  }
+
+  /* ============ VENUE ============ */
+  .venue-card{
+    background:linear-gradient(180deg,var(--cream) 0%, var(--cream-warm) 100%);
+    border:1px solid var(--gold-soft);
+    padding:36px 24px;
+    position:relative;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(54,66,44,0.1);
+  }
+  .venue-card::before,.venue-card::after{
+    content:'';
+    position:absolute;
+    width:20px;height:20px;
+    border:1px solid var(--gold);
+  }
+  .venue-card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .venue-card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+  .venue-icon{
+    width:60px;
+    height:60px;
+    margin:0 auto 16px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold-deep);
+  }
+  .venue-name{
+    font-family:var(--serif);
+    font-size:24px;
+    font-style:italic;
+    color:var(--navy);
+    margin-bottom:4px;
+  }
+  .venue-name-th{
+    font-family:var(--thai);
+    font-size:18px;
+    color:var(--navy);
+    font-weight:500;
+    margin-bottom:14px;
+    letter-spacing:0.05em;
+  }
+  .venue-address{
+    font-family:var(--thai);
+    font-size:13px;
+    line-height:2;
+    color:#8c7882;
+    margin-bottom:20px;
+    padding:0 12px;
+  }
+  .venue-divider{margin:18px auto}
+  .venue-time{
+    font-family:var(--serif);
+    font-size:30px;
+    font-style:italic;
+    color:var(--gold-deep);
+    margin:6px 0;
+    letter-spacing:1px;
+  }
+  .venue-time-label{
+    font-family:var(--thai);
+    font-size:11px;
+    color:var(--gold-deep);
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  .map-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:22px;
+    padding:14px 32px;
+    background:var(--navy);
+    color:var(--cream);
+    text-decoration:none;
+    font-family:var(--thai);
+    font-size:13px;
+    letter-spacing:3px;
+    border:1px solid var(--gold);
+    border-radius:50px;
+    transition:all 0.3s ease;
+    box-shadow:0 8px 20px rgba(54,66,44,0.25);
+  }
+  .map-btn:hover{
+    background:var(--gold);
+    color:var(--navy-deep);
+    transform:translateY(-2px);
+    box-shadow:0 12px 24px rgba(201,168,76,0.3);
+  }
+
+  /* ============ STORY ============ */
+  .story-section{text-align:center}
+  .story-quote{
+    background:linear-gradient(180deg,rgba(253,250,246,0.95) 0%, rgba(245,236,217,0.85) 100%);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(201,168,76,0.4);
+    padding:56px 28px 36px;
+    position:relative;
+    margin-top:40px;
+    box-shadow:0 30px 60px rgba(54,66,44,0.12);
+    animation:float-soft 6s ease-in-out infinite;
+    overflow:visible;
+  }
+  @keyframes float-soft{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+  }
+  .story-quote::before{
+    content:'\201C';
+    position:absolute;
+    top:-44px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:80px;
+    color:var(--gold);
+    line-height:1;
+    background:var(--cream);
+    padding:0 14px;
+    pointer-events:none;
+  }
+  .story-text{
+    font-family:var(--thai);
+    font-size:14px;
+    font-weight:400;
+    line-height:2.1;
+    color:#8c7882;
+    font-style:italic;
+    letter-spacing:0.03em;
+    padding:0 4px;
+    overflow:visible;
+  }
+  .story-text strong{
+    color:var(--gold-deep);
+    font-weight:600;
+    font-style:normal;
+  }
+  .story-signature{
+    margin-top:20px;
+    font-family:var(--script);
+    font-size:22px;
+    color:var(--sky);
+  }
+
+  /* ============ MOMENTS GALLERY ============ */
+  .moments-section{text-align:center}
+  .moments-eyebrow{
+    font-family:var(--script);
+    color:var(--gold-deep);
+    font-size:clamp(22px,6vw,28px);
+    margin-bottom:4px;
+    line-height:1;
+  }
+  .moments-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto auto auto;
+    gap:14px;
+    margin-top:32px;
+  }
+  .m-frame{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg,#fdfaf6 0%, #f5ecd9 100%);
+    padding:8px 8px 28px;
+    border:1px solid rgba(201,168,76,0.45);
+    box-shadow:0 12px 28px rgba(54,66,44,0.18), 0 2px 6px rgba(54,66,44,0.08);
+    transition:transform 0.5s cubic-bezier(0.2,0.8,0.3,1), box-shadow 0.5s ease;
+  }
+  .m-frame::after{
+    /* gold ribbon caption */
+    content:attr(data-caption);
+    position:absolute;
+    left:8px;right:8px;
+    bottom:6px;
+    text-align:center;
+    font-family:var(--script);
+    font-size:14px;
+    color:var(--gold-deep);
+    letter-spacing:0.5px;
+    line-height:1;
+  }
+  .m-frame .photo{
+    width:100%;
+    aspect-ratio:3 / 4;
+    overflow:hidden;
+    background:#36422c;
+    position:relative;
+  }
+  .m-frame .photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 1.2s ease;
+  }
+  .m-frame:hover .photo img,
+  .m-frame:active .photo img{transform:scale(1.05)}
+
+  /* Polaroid tilts */
+  .m-frame:nth-child(1){transform:rotate(-2deg)}
+  .m-frame:nth-child(2){transform:rotate(1.5deg);margin-top:18px}
+  .m-frame:nth-child(3){transform:rotate(1.5deg)}
+  .m-frame:nth-child(4){transform:rotate(-2deg);margin-top:14px}
+  .m-frame:nth-child(5){transform:rotate(-1deg)}
+  .m-frame:nth-child(6){transform:rotate(2deg);margin-top:14px}
+
+  .m-frame:hover{
+    transform:rotate(0) translateY(-6px) scale(1.03) !important;
+    box-shadow:0 20px 40px rgba(54,66,44,0.28), 0 4px 8px rgba(54,66,44,0.12);
+    z-index:2;
+  }
+
+  /* Decorative caption row */
+  .moments-foot{
+    margin-top:32px;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:15px;
+    color:var(--gold-deep);
+    letter-spacing:0.5px;
+  }
+
+  /* ============ SCHEDULE / TIMELINE ============ */
+  .schedule-section{text-align:center;position:relative}
+  .schedule-list{
+    position:relative;
+    max-width:380px;
+    margin:36px auto 0;
+    padding:8px 0;
+  }
+  /* central vertical line */
+  .schedule-list::before{
+    content:'';
+    position:absolute;
+    left:80px;
+    top:14px;
+    bottom:14px;
+    width:1px;
+    background:linear-gradient(180deg,
+      transparent 0%,
+      rgba(201,168,76,0.6) 8%,
+      rgba(201,168,76,0.6) 92%,
+      transparent 100%);
+  }
+  .sch-item{
+    display:grid;
+    grid-template-columns:70px 24px 1fr;
+    align-items:start;
+    gap:12px;
+    padding:14px 0;
+    position:relative;
+  }
+  .sch-time{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    font-size:22px;
+    color:var(--gold-deep);
+    line-height:1;
+    letter-spacing:0.5px;
+    text-align:right;
+    padding-top:2px;
+  }
+  .sch-time small{
+    display:block;
+    font-family:var(--thai);
+    font-style:normal;
+    font-size:9px;
+    color:var(--gold-deep);
+    letter-spacing:0.15em;
+    margin-top:4px;
+    opacity:0.7;
+    font-weight:500;
+  }
+  /* dot marker on the line */
+  .sch-marker{
+    position:relative;
+    width:24px;
+    height:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:2px;
+  }
+  .sch-marker::before{
+    content:'';
+    width:11px;height:11px;
+    background:var(--cream);
+    border:1.5px solid var(--gold);
+    border-radius:50%;
+    box-shadow:
+      0 0 0 3px var(--cream),
+      0 0 12px rgba(201,168,76,0.4);
+    transition:transform 0.4s ease, background 0.4s ease;
+  }
+  .sch-item:hover .sch-marker::before,
+  .sch-item.highlight .sch-marker::before{
+    background:var(--gold);
+    transform:scale(1.15);
+    box-shadow:
+      0 0 0 3px var(--cream),
+      0 0 20px rgba(201,168,76,0.7);
+  }
+  /* tiny accent ornament: diamond */
+  .sch-marker.diamond::after{
+    content:'';
+    position:absolute;
+    width:4px;height:4px;
+    background:var(--gold-deep);
+    transform:rotate(45deg);
+    opacity:0;
+    transition:opacity 0.4s;
+  }
+  .sch-item.highlight .sch-marker::after{opacity:1}
+
+  .sch-content{
+    text-align:left;
+    padding-top:1px;
+  }
+  .sch-title{
+    font-family:var(--thai);
+    font-size:15px;
+    font-weight:600;
+    color:var(--navy);
+    line-height:1.4;
+    letter-spacing:0.02em;
+  }
+  .sch-sub{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:12px;
+    color:var(--gold-deep);
+    margin-top:2px;
+    letter-spacing:0.5px;
+    opacity:0.85;
+  }
+  /* highlighted (ceremony / cake) item gets soft glow */
+  .sch-item.highlight .sch-title{color:var(--navy-deep)}
+  .sch-item.highlight .sch-time{color:var(--gold)}
+
+  /* tiny decorative end-caps */
+  .sch-cap{
+    position:relative;
+    left:80px;
+    width:24px;
+    height:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    margin:0;
+  }
+  .sch-cap.top{margin-top:-2px;margin-bottom:2px}
+  .sch-cap.bot{margin-top:2px}
+  .sch-cap::before{
+    content:'';
+    width:5px;height:5px;
+    background:var(--gold);
+    transform:rotate(45deg);
+    box-shadow:0 0 10px rgba(201,168,76,0.6);
+  }
+
+  /* Reveal on scroll */
+  .sch-item{
+    opacity:0;
+    transform:translateX(-12px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .sch-item.in{
+    opacity:1;
+    transform:translateX(0);
+  }
+  .sch-item:nth-child(2).in{transition-delay:0.05s}
+  .sch-item:nth-child(3).in{transition-delay:0.1s}
+  .sch-item:nth-child(4).in{transition-delay:0.15s}
+  .sch-item:nth-child(5).in{transition-delay:0.2s}
+  .sch-item:nth-child(6).in{transition-delay:0.25s}
+  .sch-item:nth-child(7).in{transition-delay:0.3s}
+  .sch-item:nth-child(8).in{transition-delay:0.35s}
+  .sch-item:nth-child(9).in{transition-delay:0.4s}
+  .sch-item:nth-child(10).in{transition-delay:0.45s}
+  .sch-item:nth-child(11).in{transition-delay:0.5s}
+
+  /* mobile compress */
+  @media (max-width:380px){
+    .schedule-list::before{left:64px}
+    .sch-item{grid-template-columns:54px 24px 1fr;gap:10px}
+    .sch-time{font-size:19px}
+    .sch-title{font-size:14px}
+    .sch-cap{left:64px}
+  }
+
+  /* ============ POLAROID GALLERY (NEW) ============ */
+  .gallery-section{text-align:center;position:relative;overflow:visible}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 14px;
+    margin-top:36px;
+    padding:8px 4px 20px;
+  }
+  /* Polaroid frame */
+  .gp-frame{
+    position:relative;
+    background:#ffffff;
+    padding:12px 12px 40px;
+    border-radius:4px;
+    box-shadow:
+      0 6px 18px rgba(54,66,44,0.18),
+      0 2px 4px rgba(54,66,44,0.08),
+      inset 0 0 0 1px rgba(201,168,76,0.08);
+    transition:transform 0.5s cubic-bezier(0.2,0.8,0.3,1), box-shadow 0.5s ease;
+    opacity:0;
+    transform:translateY(24px) rotate(var(--rot,0deg));
+    will-change:transform;
+  }
+  .gp-frame.in{
+    opacity:1;
+    transform:translateY(0) rotate(var(--rot,0deg));
+  }
+  /* Stagger reveals */
+  .gp-frame:nth-child(1){--rot:-2.5deg;transition-delay:0s}
+  .gp-frame:nth-child(2){--rot:3deg;margin-top:22px;transition-delay:0.15s}
+  .gp-frame:nth-child(3){--rot:1.5deg;margin-top:-8px;transition-delay:0.3s}
+  .gp-frame:nth-child(4){--rot:-3deg;transition-delay:0.45s}
+  .gp-frame:nth-child(5){--rot:-1.5deg;margin-top:14px;transition-delay:0.6s}
+  .gp-frame:nth-child(6){--rot:2.5deg;margin-top:-4px;transition-delay:0.75s}
+
+  .gp-frame:hover{
+    transform:translateY(-4px) rotate(calc(var(--rot,0deg) * 0.3));
+    box-shadow:
+      0 14px 32px rgba(54,66,44,0.28),
+      0 4px 8px rgba(54,66,44,0.12),
+      inset 0 0 0 1px rgba(201,168,76,0.15);
+    z-index:3;
+  }
+
+  /* Photo / placeholder slot */
+  .gp-photo{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    background:linear-gradient(135deg,#fce4ec 0%, #faecd7 100%);
+    border-radius:2px;
+  }
+  /* Orientations */
+  .gp-photo.portrait{aspect-ratio:3 / 4}
+  .gp-photo.landscape{aspect-ratio:4 / 3}
+
+  .gp-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 1.2s ease;
+  }
+  .gp-frame:hover .gp-photo img{transform:scale(1.04)}
+
+  /* Placeholder camera icon (shown when img fails or has no src) */
+  .gp-placeholder{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    color:rgba(156,127,48,0.55);
+    pointer-events:none;
+  }
+  .gp-placeholder svg{
+    width:42px;
+    height:42px;
+    opacity:0.65;
+  }
+  .gp-placeholder .gp-label{
+    font-family:var(--thai);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.15em;
+    color:rgba(156,127,48,0.7);
+    text-transform:uppercase;
+  }
+  /* Hide placeholder once img has loaded with content */
+  .gp-photo.has-img .gp-placeholder{display:none}
+
+  /* Handwritten caption */
+  .gp-caption{
+    position:absolute;
+    left:12px;
+    right:12px;
+    bottom:8px;
+    text-align:center;
+    font-family:var(--script);
+    font-size:18px;
+    line-height:1;
+    color:var(--gold-deep);
+    letter-spacing:0.3px;
+    transform:rotate(-1deg);
+  }
+
+  /* Mobile: single column on very small screens */
+  @media (max-width:400px){
+    .gallery-grid{
+      grid-template-columns:1fr;
+      gap:24px;
+      max-width:280px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .gp-frame:nth-child(even){margin-top:0}
+    .gp-frame:nth-child(odd){margin-top:0}
+  }
+
+  /* ============ DRESS CODE ============ */
+  .dresscode-section{text-align:center;position:relative}
+  .dresscode-intro{
+    font-family:var(--thai);
+    font-size:13px;
+    line-height:2.1;
+    color:var(--text-soft);
+    max-width:300px;
+    margin:16px auto 40px;
+    letter-spacing:0.03em;
+  }
+  .dresscode-swatches{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:wrap;
+    margin:0 auto;
+    max-width:360px;
+  }
+  .swatch-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    opacity:0;
+    transform:translateY(18px) scale(0.86);
+    transition:opacity 0.65s ease, transform 0.7s cubic-bezier(0.2,0.8,0.3,1);
+  }
+  .swatch-item.in{opacity:1;transform:translateY(0) scale(1)}
+  .swatch-item:nth-child(1){transition-delay:0s}
+  .swatch-item:nth-child(2){transition-delay:0.12s}
+  .swatch-item:nth-child(3){transition-delay:0.24s}
+  .swatch-item:nth-child(4){transition-delay:0.36s}
+  .swatch-item:nth-child(5){transition-delay:0.48s}
+  .swatch-circle{
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    position:relative;
+    box-shadow:
+      0 6px 22px rgba(0,0,0,0.24),
+      0 0 0 2px rgba(255,255,255,0.1),
+      inset 0 -5px 10px rgba(0,0,0,0.16),
+      inset 0 5px 10px rgba(255,255,255,0.2);
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+    cursor:default;
+  }
+  .swatch-circle::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 27%, rgba(255,255,255,0.34), transparent 58%);
+    pointer-events:none;
+  }
+  .swatch-circle:hover{
+    transform:translateY(-6px) scale(1.13);
+    box-shadow:
+      0 16px 32px rgba(0,0,0,0.32),
+      0 0 0 3px rgba(255,255,255,0.18),
+      inset 0 -5px 10px rgba(0,0,0,0.16),
+      inset 0 5px 10px rgba(255,255,255,0.2);
+  }
+  .swatch-name{
+    font-family:var(--thai);
+    font-size:11px;
+    font-weight:500;
+    color:var(--text-soft);
+    letter-spacing:0.04em;
+    line-height:1.5;
+    text-align:center;
+  }
+  .swatch-name em{
+    display:block;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:10px;
+    color:var(--gold-deep);
+    letter-spacing:0.4px;
+    font-weight:400;
+    margin-top:1px;
+  }
+  .dresscode-note{
+    margin-top:36px;
+    font-family:var(--thai);
+    font-size:12px;
+    color:var(--text-soft);
+    letter-spacing:0.04em;
+    line-height:2;
+    opacity:0.8;
+  }
+  .dresscode-note strong{
+    color:var(--gold-soft);
+    font-weight:500;
+  }
+
+  /* ============ FAMILIES ============ */
+  .families-section{text-align:center}
+  .families-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-top:32px;
+  }
+  .family-card{
+    background:linear-gradient(180deg,rgba(253,250,246,0.6),rgba(245,236,217,0.4));
+    border:1px solid rgba(201,168,76,0.4);
+    padding:24px 12px;
+    text-align:center;
+    position:relative;
+  }
+  .family-card::before{
+    content:'';
+    position:absolute;
+    top:8px;left:8px;right:8px;bottom:8px;
+    border:1px solid rgba(201,168,76,0.2);
+    pointer-events:none;
+  }
+  .family-icon{
+    font-family:var(--script);
+    font-size:30px;
+    color:var(--gold);
+    line-height:1;
+    margin-bottom:6px;
+  }
+  .family-role{
+    font-family:var(--thai);
+    font-size:10px;
+    letter-spacing:0.2em;
+    color:var(--gold-deep);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    font-weight:500;
+  }
+  .family-name{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:18px;
+    color:var(--navy);
+    line-height:1.3;
+    margin-bottom:4px;
+  }
+  .family-name-th{
+    font-family:var(--thai);
+    font-size:14px;
+    font-weight:600;
+    color:var(--navy-deep);
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px solid rgba(201,168,76,0.3);
+    letter-spacing:0.05em;
+  }
+  .family-parents{
+    font-family:var(--thai);
+    font-size:11px;
+    line-height:2;
+    color:#8c7882;
+    margin-top:6px;
+  }
+
+  /* ============ RSVP ============ */
+  .rsvp-section{
+    background:linear-gradient(180deg,#36422c 0%, #45542f 50%, #4a5a35 100%);
+    color:var(--cream);
+    text-align:center;
+    padding:100px 28px 90px;
+    margin-top:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  /* Dot/star pattern overlay */
+  .rsvp-section::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+      radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,255,255,0.5) 50%, transparent),
+      radial-gradient(1px 1px at 78% 32%, rgba(201,168,76,0.5) 50%, transparent),
+      radial-gradient(1px 1px at 28% 62%, rgba(255,255,255,0.35) 50%, transparent),
+      radial-gradient(1.2px 1.2px at 86% 76%, rgba(255,255,255,0.45) 50%, transparent),
+      radial-gradient(1px 1px at 45% 88%, rgba(201,168,76,0.4) 50%, transparent),
+      radial-gradient(1px 1px at 62% 12%, rgba(255,255,255,0.4) 50%, transparent),
+      radial-gradient(1px 1px at 8% 78%, rgba(255,255,255,0.3) 50%, transparent),
+      radial-gradient(1px 1px at 92% 48%, rgba(201,168,76,0.45) 50%, transparent),
+      radial-gradient(1px 1px at 38% 38%, rgba(255,255,255,0.3) 50%, transparent);
+    opacity:0.7;
+    pointer-events:none;
+    animation:twinkle 5s ease-in-out infinite alternate;
+  }
+
+  .rsvp-section .section-title{
+    color:#ffffff;
+    font-style:italic;
+    font-size:38px;
+    text-shadow:0 4px 20px rgba(0,0,0,0.3);
+  }
+  .rsvp-section .section-subtitle{color:var(--gold-soft)}
+  .rsvp-text{
+    font-family:var(--thai);
+    font-size:13px;
+    line-height:2;
+    color:rgba(255,255,255,0.75);
+    margin:18px auto 32px;
+    max-width:340px;
+    letter-spacing:0.03em;
+    position:relative;
+    z-index:1;
+  }
+  /* Card-style RSVP button */
+  .rsvp-btn{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:18px 22px 18px 22px;
+    background:#ffffff;
+    color:var(--navy-deep);
+    text-decoration:none;
+    border-radius:20px;
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:360px;
+    margin:0 auto;
+    transition:transform 0.25s ease;
+    box-shadow:
+      0 14px 40px rgba(196,125,146,0.45),
+      0 0 0 1px rgba(255,255,255,0.6);
+    animation:rsvp-pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes rsvp-pulse{
+    0%,100%{box-shadow:0 14px 40px rgba(196,125,146,0.45), 0 0 0 0 rgba(196,125,146,0.55), 0 0 0 1px rgba(255,255,255,0.6)}
+    50%{box-shadow:0 18px 50px rgba(196,125,146,0.55), 0 0 0 14px rgba(196,125,146,0), 0 0 0 1px rgba(255,255,255,0.6)}
+  }
+  .rsvp-btn:hover{transform:translateY(-3px)}
+  .rsvp-btn:active{transform:scale(0.97)}
+  .rsvp-btn .rb-emoji{
+    font-size:30px;
+    display:inline-block;
+    flex-shrink:0;
+    animation:rb-rock 2.6s ease-in-out infinite;
+  }
+  @keyframes rb-rock{
+    0%,100%{transform:rotate(-10deg)}
+    50%{transform:rotate(10deg)}
+  }
+  .rsvp-btn .rb-text{
+    flex:1;
+    text-align:left;
+  }
+  .rsvp-btn .rb-text .rb-th{
+    font-family:var(--thai);
+    font-weight:600;
+    font-size:15px;
+    color:var(--navy-deep);
+    letter-spacing:0.03em;
+    line-height:1.3;
+  }
+  .rsvp-btn .rb-text .rb-en{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:12px;
+    color:var(--gold-deep);
+    letter-spacing:0.1em;
+    margin-top:2px;
+  }
+  .rsvp-btn .rb-arrow{
+    width:36px;height:36px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#4a5a35 0%, #36422c 100%);
+    color:#ffffff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    overflow:hidden;
+    position:relative;
+  }
+  .rsvp-btn .rb-arrow svg{
+    transition:transform 0.4s ease;
+  }
+  .rsvp-btn:hover .rb-arrow svg{
+    animation:rb-slide 0.7s ease infinite;
+  }
+  @keyframes rb-slide{
+    0%{transform:translateX(0)}
+    50%{transform:translateX(4px)}
+    100%{transform:translateX(0)}
+  }
+  .rsvp-btn-th{display:none}
+
+  /* ============ FOOTER ============ */
+  footer{
+    position:relative;
+    text-align:center;
+    padding:70px 24px 44px;
+    background:linear-gradient(180deg,#4a5a35 0%, #36422c 60%, #222a18 100%);
+    color:var(--gold-soft);
+  }
+  footer .heart{
+    font-family:var(--script);
+    font-size:46px;
+    color:#ffffff;
+    margin-bottom:10px;
+    display:block;
+    line-height:1;
+    text-shadow:
+      0 0 18px rgba(255,255,255,0.6),
+      0 0 36px rgba(201,168,76,0.45),
+      0 2px 4px rgba(0,0,0,0.3);
+  }
+  footer .couple{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:20px;
+    color:#ffffff;
+    margin-bottom:8px;
+    letter-spacing:0.5px;
+  }
+  footer small{
+    font-family:var(--thai);
+    font-size:10px;
+    letter-spacing:0.25em;
+    color:rgba(230,207,139,0.7);
+    text-transform:uppercase;
+    display:block;
+    margin-top:4px;
+    font-variant:small-caps;
+  }
+  /* footer floral bookends */
+  .foot-flora{position:absolute;bottom:-8px;pointer-events:none;z-index:1}
+  .foot-flora img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.32))}
+  .foot-flora-l{left:-34px;width:clamp(128px,33vw,184px)}
+  .foot-flora-r{right:-34px;width:clamp(128px,33vw,184px);transform:scaleX(-1)}
+  .foot-flora .ff-bob{display:block;will-change:transform}
+  .foot-flora-l .ff-bob{animation:floraBob 8s ease-in-out infinite}
+  .foot-flora-r .ff-bob{animation:floraBob 8.8s ease-in-out 0.6s infinite}
+
+  /* Audio toggle */
+  .audio-toggle{
+    position:fixed;
+    top:14px;
+    right:calc(50% - var(--maxw)/2 + 14px);
+    z-index:50;
+    width:40px;height:40px;
+    border-radius:50%;
+    background:rgba(54,66,44,0.75);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--gold);
+    color:var(--gold-soft);
+    cursor:pointer;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    transition:background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, transform 0.25s ease;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+  }
+  .audio-toggle::before{
+    /* Heartbeat pulse ring when playing */
+    content:'';
+    position:absolute;
+    inset:-2px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    opacity:0;
+    pointer-events:none;
+  }
+  .audio-toggle.playing{
+    background:linear-gradient(135deg,rgba(201,168,76,0.85) 0%, rgba(156,127,48,0.9) 100%);
+    color:#fff;
+    box-shadow:0 4px 14px rgba(201,168,76,0.5), 0 0 18px rgba(201,168,76,0.35);
+  }
+  .audio-toggle.playing::before{
+    animation:audio-pulse 1.6s ease-out infinite;
+  }
+  @keyframes audio-pulse{
+    0%{transform:scale(1);opacity:0.7}
+    100%{transform:scale(1.7);opacity:0}
+  }
+  /* Tooltip */
+  .audio-toggle::after{
+    content:attr(data-tip);
+    position:absolute;
+    top:50%;
+    right:calc(100% + 8px);
+    transform:translateY(-50%);
+    font-family:var(--thai);
+    font-size:11px;
+    font-weight:500;
+    color:#fff;
+    background:rgba(34,42,24,0.92);
+    padding:5px 10px;
+    border-radius:4px;
+    white-space:nowrap;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 0.25s ease;
+    border:1px solid rgba(201,168,76,0.5);
+  }
+  .audio-toggle:hover::after{opacity:1}
+  @media(max-width:480px){
+    .audio-toggle{right:14px}
+  }
+  .audio-toggle.show{display:flex}
+  .audio-toggle:hover{transform:scale(1.06)}
+
+  /* Parallax bg layer */
+  .parallax-bg{
+    position:absolute;
+    inset:-50px 0;
+    z-index:0;
+    pointer-events:none;
+    opacity:0.4;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:cover;
+  }
+  .parallax-bg.bg-story{
+    background-image:radial-gradient(circle at 30% 50%, rgba(201,168,76,0.15), transparent 50%),
+      radial-gradient(circle at 70% 30%, rgba(196,125,146,0.15), transparent 50%);
+  }
+  .parallax-bg.bg-fam{
+    background-image:radial-gradient(circle at 50% 50%, rgba(201,168,76,0.1), transparent 60%);
+  }
+
+  /* ============ POLISH OVERRIDES (mobile + a11y) ============ */
+
+  /* Section padding spec */
+  .section{padding:48px 28px 60px}
+  .hero{padding:64px 28px 50px}
+  .rsvp-section{padding:72px 28px 70px}
+
+  /* Fluid type scale */
+  .cover-eyebrow{font-size:clamp(22px,6vw,28px)}
+  .open-btn{font-size:clamp(14px,3.8vw,16px);padding:14px 36px;min-height:48px}
+  .env-letter .pk{font-size:clamp(26px,7vw,32px)}
+  .env-letter .pk .amp{font-size:clamp(28px,7.5vw,34px)}
+  .env-letter .pk-date{font-size:clamp(8px,2.4vw,10px)}
+
+  .section-title{font-size:clamp(28px,7.5vw,36px)}
+  .section-subtitle{font-size:clamp(10px,2.8vw,12px)}
+
+  .hero-eyebrow{font-size:clamp(22px,6vw,28px)}
+  .hero-th-label{font-size:clamp(10px,2.8vw,12px)}
+  .hero-name{font-size:clamp(38px,11vw,50px)}
+  .hero-name.th{font-size:clamp(18px,5.5vw,24px)}
+  .hero-amp{font-size:clamp(54px,15vw,68px)}
+  .badge-day{font-size:clamp(12px,3.4vw,15px)}
+  .badge-date{font-size:clamp(26px,7.5vw,34px);letter-spacing:0.1em}
+  .badge-month{font-size:clamp(10px,2.6vw,12px)}
+
+  /* Photo frame: explicit aspect to prevent layout shift */
+  .hero-photo{
+    width:min(260px,64vw);
+    height:calc(min(260px,64vw) * 1.25);
+    aspect-ratio:1 / 1.25;
+  }
+
+  /* Countdown — fits 4 cards + 3 separators on 375px */
+  .countdown{gap:5px}
+  .flip{min-width:52px;padding:14px 2px 10px}
+  .flip-num{font-size:clamp(28px,9vw,42px);min-height:34px;letter-spacing:0.5px}
+  .flip-label{font-size:clamp(8px,2.4vw,10px);margin-top:8px;letter-spacing:1.5px}
+  .cd-sep{width:8px}
+  .cd-sep span{width:3px;height:3px}
+
+  /* Venue */
+  .venue-name{font-size:clamp(22px,6vw,26px)}
+  .venue-name-th{font-size:clamp(16px,4.6vw,20px)}
+  .venue-address{font-size:clamp(12px,3.4vw,14px)}
+  .venue-time{font-size:clamp(26px,7.5vw,32px)}
+  .venue-time-label{font-size:clamp(10px,2.8vw,12px)}
+  .map-btn{font-size:clamp(12px,3.4vw,14px);padding:14px 30px;min-height:48px}
+
+  /* Story */
+  .story-text{font-size:clamp(13px,3.8vw,15px)}
+  .story-signature{font-size:clamp(20px,5.6vw,24px)}
+  .story-quote::before{font-size:clamp(64px,16vw,84px)}
+
+  /* Families */
+  .family-name{font-size:clamp(16px,4.6vw,20px)}
+  .family-name-th{font-size:clamp(13px,3.8vw,15px)}
+  .family-parents{font-size:clamp(11px,3vw,12px)}
+  .family-role{font-size:clamp(9px,2.6vw,11px)}
+  .family-icon{font-size:clamp(26px,7vw,32px)}
+
+  /* RSVP */
+  .rsvp-section .section-title{font-size:clamp(32px,9vw,42px)}
+  .rsvp-text{font-size:clamp(12px,3.6vw,14px)}
+  .rsvp-btn{min-height:64px;padding:16px 20px}
+  .rsvp-btn .rb-emoji{font-size:clamp(26px,7.4vw,32px)}
+  .rsvp-btn .rb-th{font-size:clamp(14px,4vw,16px)}
+  .rsvp-btn .rb-en{font-size:clamp(11px,3.2vw,13px)}
+  .rsvp-btn .rb-arrow{width:40px;height:40px}
+
+  /* Footer */
+  footer .heart{font-size:clamp(38px,11vw,48px)}
+  footer .couple{font-size:clamp(18px,5.2vw,22px)}
+  footer small{font-size:clamp(9px,2.6vw,11px)}
+
+  /* Touch targets — minimum 44px hit area */
+  .open-btn,.map-btn,.rsvp-btn{min-height:48px}
+  .audio-toggle{width:44px;height:44px}
+
+  /* Replace hover-only effects with active states for touch */
+  @media (hover:none){
+    .open-btn:hover{transform:none;box-shadow:0 10px 24px rgba(34,42,24,0.35), inset 0 1px 0 rgba(255,255,255,0.15)}
+    .map-btn:hover{background:var(--navy);color:var(--cream);transform:none;box-shadow:0 8px 20px rgba(54,66,44,0.25)}
+    .rsvp-btn:hover{transform:none}
+    .open-btn:active{transform:scale(0.96)}
+    .map-btn:active{transform:scale(0.97);background:var(--gold);color:var(--navy-deep)}
+    .rsvp-btn:active{transform:scale(0.97)}
+    .audio-toggle:hover{transform:none}
+    .audio-toggle:active{transform:scale(0.95)}
+  }
+
+  /* Reveal start state — explicit opacity:0 (kept) */
+  .reveal,.stagger > *{will-change:opacity,transform,filter}
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:0.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:0.2s !important;
+    }
+    .aurora-blob,.cover-corner,.spark{display:none !important}
+    .grain{display:none !important}
+    .env-butterfly{animation:none !important}
+  }
+
+  /* Narrow phones (≤ 360px) extra compact */
+  @media (max-width:360px){
+    .section{padding:42px 20px 52px}
+    .flip{min-width:48px}
+    .envelope{width:280px}
+  }
+  /* ============ RSVP FORM ============ */
+  .rsvp-form{
+    max-width:380px;
+    margin:0 auto;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    position:relative;
+    z-index:1;
+  }
+  .rsvp-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .rsvp-field{display:block}
+  .rsvp-label{
+    display:block;
+    font-family:var(--thai);
+    font-size:11px;
+    font-weight:500;
+    color:var(--gold-soft);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+    padding-left:2px;
+  }
+  .rsvp-label em{
+    color:#e08a4a;
+    font-style:normal;
+    margin-left:2px;
+  }
+  .rsvp-form input,
+  .rsvp-form textarea{
+    width:100%;
+    padding:14px 16px;
+    font-family:var(--thai);
+    font-size:15px;
+    color:var(--navy-deep);
+    background:rgba(255,255,255,0.95);
+    border:1.5px solid rgba(255,255,255,0.25);
+    border-radius:12px;
+    outline:none;
+    transition:border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .rsvp-form textarea{
+    resize:vertical;
+    min-height:84px;
+    line-height:1.6;
+  }
+  .rsvp-form input::placeholder,
+  .rsvp-form textarea::placeholder{
+    color:rgba(54,66,44,0.45);
+    font-family:var(--thai);
+  }
+  .rsvp-form input:focus,
+  .rsvp-form textarea:focus{
+    background:#ffffff;
+    border-color:var(--gold);
+    box-shadow:0 0 0 4px rgba(201,168,76,0.2), 0 6px 16px rgba(0,0,0,0.18);
+  }
+  .rsvp-form input[type="number"]{
+    text-align:center;
+    font-family:var(--serif);
+    font-size:18px;
+    font-weight:500;
+  }
+
+  .rsvp-error{
+    min-height:1.4em;
+    font-family:var(--thai);
+    font-size:13px;
+    color:#ff9a6b;
+    text-align:center;
+    letter-spacing:0.02em;
+  }
+
+  .rsvp-submit{
+    margin-top:6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:16px 32px;
+    background:linear-gradient(135deg,#e6cf8b 0%, #c9a84c 50%, #9c7f30 100%);
+    color:var(--navy-deep);
+    font-family:var(--thai);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.08em;
+    border:1px solid rgba(255,255,255,0.4);
+    border-radius:50px;
+    cursor:pointer;
+    min-height:54px;
+    box-shadow:0 12px 30px rgba(201,168,76,0.45), inset 0 1px 0 rgba(255,255,255,0.4);
+    transition:transform 0.2s ease, box-shadow 0.3s ease, opacity 0.2s ease;
+    animation:rsvp-pulse 2.6s ease-in-out infinite;
+  }
+  .rsvp-submit:hover{transform:translateY(-2px)}
+  .rsvp-submit:active{transform:scale(0.97)}
+  .rsvp-submit:disabled{
+    cursor:wait;
+    opacity:0.7;
+    animation:none;
+    transform:none;
+  }
+  .rsvp-submit .rs-emoji{
+    font-size:18px;
+    display:inline-block;
+    animation:rb-rock 2.6s ease-in-out infinite;
+  }
+  @keyframes rsvp-pulse{
+    0%,100%{box-shadow:0 12px 30px rgba(201,168,76,0.45), 0 0 0 0 rgba(201,168,76,0.5), inset 0 1px 0 rgba(255,255,255,0.4)}
+    50%{box-shadow:0 16px 40px rgba(201,168,76,0.55), 0 0 0 12px rgba(201,168,76,0), inset 0 1px 0 rgba(255,255,255,0.4)}
+  }
+
+  /* Success state */
+  .rsvp-success{
+    max-width:380px;
+    margin:0 auto;
+    text-align:center;
+    position:relative;
+    z-index:1;
+    animation:rsvp-rise 0.7s cubic-bezier(0.2,0.8,0.3,1) backwards;
+  }
+  @keyframes rsvp-rise{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .rsvp-check{
+    width:88px;height:88px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(201,168,76,0.35), rgba(201,168,76,0.05) 70%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 30px rgba(201,168,76,0.4);
+  }
+  .rsvp-check svg{display:block}
+  .rsvp-check-circle{
+    stroke-dasharray:176;
+    stroke-dashoffset:176;
+    animation:check-circle 0.7s ease forwards;
+  }
+  .rsvp-check-tick{
+    stroke-dasharray:60;
+    stroke-dashoffset:60;
+    animation:check-tick 0.5s ease 0.6s forwards;
+  }
+  @keyframes check-circle{to{stroke-dashoffset:0}}
+  @keyframes check-tick{to{stroke-dashoffset:0}}
+  .rsvp-success-title{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(26px,7vw,32px);
+    color:#ffffff;
+    letter-spacing:0.02em;
+    margin-bottom:8px;
+    text-shadow:0 2px 14px rgba(0,0,0,0.3);
+  }
+  .rsvp-success-sub{
+    font-family:var(--thai);
+    font-size:16px;
+    color:var(--gold-soft);
+    font-weight:500;
+    letter-spacing:0.03em;
+    margin-bottom:14px;
+  }
+  .rsvp-success-meta{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:14px;
+    color:rgba(255,255,255,0.7);
+    letter-spacing:0.05em;
+  }
+
+  /* hide form when success showing */
+  .rsvp-form.sent{display:none}
+
+  @media (hover:none){
+    .rsvp-submit:hover{transform:none}
+    .rsvp-submit:active{transform:scale(0.97)}
+  }
+
+  /* ============ HERO NICKNAME ============ */
+  .hero-nick{
+    display:block;
+    font-family:var(--script);
+    font-size:clamp(24px,7vw,30px);
+    color:var(--gold-deep);
+    line-height:1;
+    margin-top:2px;
+  }
+
+  /* ============ GIFT / QR BUTTON + MODAL ============ */
+  .gift-wrap{
+    margin-top:34px;
+    position:relative;
+    z-index:1;
+    display:flex;
+    justify-content:center;
+  }
+  .gift-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:16px 34px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    color:#ffffff;
+    font-family:var(--thai);
+    font-weight:600;
+    font-size:clamp(14px,4vw,16px);
+    letter-spacing:0.05em;
+    border:1px solid rgba(201,168,76,0.7);
+    border-radius:50px;
+    cursor:pointer;
+    min-height:54px;
+    transition:transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+    box-shadow:0 10px 28px rgba(34,42,24,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+  .gift-btn .gift-emoji{
+    font-size:20px;
+    display:inline-block;
+    animation:rb-rock 2.6s ease-in-out infinite;
+  }
+  .gift-btn:hover{
+    transform:translateY(-3px);
+    background:rgba(201,168,76,0.18);
+    box-shadow:0 16px 36px rgba(34,42,24,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .gift-btn:active{transform:scale(0.97)}
+  @media (hover:none){
+    .gift-btn:hover{transform:none;background:rgba(255,255,255,0.08);box-shadow:0 10px 28px rgba(34,42,24,0.4), inset 0 1px 0 rgba(255,255,255,0.18)}
+    .gift-btn:active{transform:scale(0.97)}
+  }
+
+  .gift-overlay{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:rgba(26,32,20,0.72);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.4s ease, visibility 0.4s ease;
+  }
+  .gift-overlay.show{opacity:1;visibility:visible}
+  .gift-modal{
+    position:relative;
+    width:100%;
+    max-width:360px;
+    background:linear-gradient(180deg,var(--cream) 0%, var(--cream-warm) 100%);
+    border:1px solid var(--gold-soft);
+    border-radius:6px;
+    padding:18px 18px 22px;
+    text-align:center;
+    box-shadow:0 30px 70px rgba(34,42,24,0.5);
+    transform:translateY(24px) scale(0.96);
+    transition:transform 0.5s cubic-bezier(0.2,0.8,0.3,1);
+  }
+  .gift-overlay.show .gift-modal{transform:translateY(0) scale(1)}
+  .gift-modal::before,.gift-modal::after{
+    content:'';
+    position:absolute;
+    width:20px;height:20px;
+    border:1px solid var(--gold);
+  }
+  .gift-modal::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .gift-modal::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+  .gift-close{
+    position:absolute;
+    top:10px;right:10px;
+    z-index:2;
+    width:34px;height:34px;
+    border-radius:50%;
+    border:1px solid rgba(54,66,44,0.2);
+    background:rgba(255,255,255,0.85);
+    color:var(--navy);
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background 0.25s ease, transform 0.2s ease;
+    box-shadow:0 2px 8px rgba(34,42,24,0.18);
+  }
+  .gift-close:hover{background:#fff;transform:scale(1.05)}
+  .gift-card-slot{
+    width:100%;
+    aspect-ratio:3 / 4;
+    border-radius:6px;
+    background:rgba(255,255,255,0.6);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    overflow:hidden;
+    color:#9aa7ad;
+    box-shadow:0 8px 22px rgba(34,42,24,0.22);
+  }
+  .gift-card-slot img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .gift-card-slot .slot-icon{font-size:34px;opacity:0.7}
+  .gift-card-slot .slot-text{
+    font-family:var(--thai);
+    font-size:12px;
+    color:#9aa7ad;
+    letter-spacing:0.04em;
+    padding:0 16px;
+    line-height:1.7;
+  }
+  .gift-save{
+    margin-top:16px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    width:100%;
+    padding:14px 24px;
+    background:linear-gradient(135deg,#e6cf8b 0%, #c9a84c 50%, #9c7f30 100%);
+    color:var(--navy-deep);
+    font-family:var(--thai);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.04em;
+    border:1px solid rgba(255,255,255,0.4);
+    border-radius:50px;
+    cursor:pointer;
+    min-height:52px;
+    box-shadow:0 12px 28px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
+    transition:transform 0.2s ease, box-shadow 0.3s ease, opacity 0.2s ease;
+  }
+  .gift-save svg{flex-shrink:0}
+  .gift-save:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(201,168,76,0.5), inset 0 1px 0 rgba(255,255,255,0.45)}
+  .gift-save:active{transform:scale(0.97)}
+  .gift-save.saved{
+    background:linear-gradient(135deg,#88c9a0 0%, #4a9c6e 100%);
+    color:#ffffff;
+  }
+  @media (hover:none){
+    .gift-save:hover{transform:none;box-shadow:0 12px 28px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.4)}
+    .gift-save:active{transform:scale(0.97)}
+  }
+  .gift-modal-note{
+    font-family:var(--thai);
+    font-size:12px;
+    color:#8c7882;
+    margin-top:14px;
+    line-height:1.8;
+  }
+
+  /* ============ READABLE DATE NUMBERS ============ */
+  .badge-date{
+    font-family:'Sarabun', sans-serif;
+    font-weight:700;
+    letter-spacing:0.08em;
+  }
+  .badge-date .dot{
+    font-weight:400;
+    padding:0 2px;
+  }
+
+  /* ============ LANGUAGE TOGGLE ============ */
+  .lang-toggle{
+    position:relative;
+    z-index:4;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin:0 auto 26px;
+    padding:11px 22px;
+    background:linear-gradient(135deg,#4a5a35 0%, #36422c 100%);
+    color:#ffffff;
+    font-family:var(--thai);
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.06em;
+    border:1px solid var(--gold);
+    border-radius:50px;
+    cursor:pointer;
+    min-height:44px;
+    box-shadow:0 8px 22px rgba(34,42,24,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+    transition:transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .lang-toggle .lang-globe{
+    color:var(--gold-soft);
+    flex-shrink:0;
+    transition:transform 0.5s ease;
+  }
+  .lang-toggle:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(34,42,24,0.42), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .lang-toggle:hover .lang-globe{transform:rotate(40deg)}
+  .lang-toggle:active{transform:scale(0.96)}
+  /* In EN mode, the button offers Thai — give it a gold treatment so it stays noticeable */
+  body.lang-en .lang-toggle{
+    background:linear-gradient(135deg,#e6cf8b 0%, #c9a84c 55%, #9c7f30 100%);
+    color:var(--navy-deep);
+    border-color:rgba(255,255,255,0.5);
+  }
+  body.lang-en .lang-toggle .lang-globe{color:var(--navy-deep)}
+  @media (hover:none){
+    .lang-toggle:hover{transform:none;box-shadow:0 8px 22px rgba(34,42,24,0.3), inset 0 1px 0 rgba(255,255,255,0.15)}
+    .lang-toggle:hover .lang-globe{transform:none}
+    .lang-toggle:active{transform:scale(0.96)}
+  }
+
+  /* ============================================================
+     DARK OLIVE / FOREST-GREEN THEME  (moody velvet mood)
+     Flips the page from light cream to deep olive green.
+     ============================================================ */
+  :root{
+    --bg:#28311c;
+    --bg-mid:#222a18;
+    --bg-deep:#1b2113;
+    --text:#ece6d6;
+    --text-soft:rgba(236,230,214,0.74);
+  }
+  body{
+    background:
+      radial-gradient(125% 80% at 50% -8%, #36412478 0%, transparent 55%),
+      linear-gradient(180deg,#2c3620 0%, #28311c 40%, #222a18 70%, #1b2113 100%);
+    color:var(--text-soft);
+  }
+  .app{
+    background:transparent;
+    box-shadow:0 0 80px rgba(0,0,0,0.5);
+  }
+
+  /* --- Headings & names → light --- */
+  .hero-name{color:var(--text)}
+  .hero-name.th{color:var(--sky-soft)}
+  .hero-nick{color:var(--gold-soft)}
+  .section-title{color:var(--text)}
+  .badge-day{color:var(--text)}
+  .badge-date{color:#ffffff}
+  .venue-name,.venue-name-th{color:var(--text)}
+  .family-name{color:var(--text)}
+  .family-name-th{color:var(--text);border-top-color:rgba(201,168,76,0.4)}
+
+  /* --- Eyebrows / labels / gold accents → brighter gold on dark --- */
+  .hero-eyebrow,.hero-th-label,.section-subtitle,
+  .moments-eyebrow,.moments-foot,.family-role{color:var(--gold-soft)}
+  .venue-time{color:var(--gold-soft)}
+  .venue-time-label{color:var(--gold-soft)}
+
+  /* --- Schedule / Timeline → light text on dark --- */
+  .sch-time{
+    color:var(--gold-soft);
+    text-shadow:0 1px 2px rgba(0,0,0,0.3);
+  }
+  .sch-time small{color:var(--gold-soft);opacity:0.8}
+  .sch-title{color:var(--text)}
+  .sch-sub{color:var(--gold-soft);opacity:0.85}
+  .sch-marker::before{
+    background:var(--bg-deep);
+    border-color:var(--gold);
+    box-shadow:
+      0 0 0 3px var(--bg-mid),
+      0 0 14px rgba(230,207,139,0.5);
+  }
+  .sch-item:hover .sch-marker::before,
+  .sch-item.highlight .sch-marker::before{
+    background:var(--gold);
+    box-shadow:
+      0 0 0 3px var(--bg-mid),
+      0 0 24px rgba(230,207,139,0.85);
+  }
+  .sch-item.highlight .sch-title{color:#fff}
+  .sch-item.highlight .sch-time{color:#fff;text-shadow:0 0 14px rgba(230,207,139,0.6), 0 1px 2px rgba(0,0,0,0.3)}
+  .schedule-list::before{
+    background:linear-gradient(180deg,
+      transparent 0%,
+      rgba(230,207,139,0.55) 8%,
+      rgba(230,207,139,0.55) 92%,
+      transparent 100%);
+  }
+  .sch-cap::before{
+    background:var(--gold-soft);
+    box-shadow:0 0 12px rgba(230,207,139,0.7);
+  }
+
+  /* --- Body copy → soft light --- */
+  .venue-address,.family-parents,.story-text{color:var(--text-soft)}
+  .story-text strong{color:var(--gold-soft)}
+  .story-signature{color:var(--sky-soft)}
+  .gift-modal-note{color:#6f7a5e}
+
+  /* --- Cards → dark translucent glass with gold edge --- */
+  .venue-card{
+    background:linear-gradient(180deg, rgba(44,54,32,0.72), rgba(27,33,19,0.7));
+    border-color:rgba(201,168,76,0.5);
+    box-shadow:0 22px 55px rgba(0,0,0,0.45);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+  }
+  .story-quote{
+    background:linear-gradient(180deg, rgba(44,54,32,0.66), rgba(27,33,19,0.6));
+    border-color:rgba(201,168,76,0.45);
+    box-shadow:0 26px 55px rgba(0,0,0,0.4);
+  }
+  .story-quote::before{background:#28311c}
+  .family-card{
+    background:linear-gradient(180deg, rgba(44,54,32,0.62), rgba(27,33,19,0.55));
+    border-color:rgba(201,168,76,0.42);
+  }
+  .family-card::before{border-color:rgba(201,168,76,0.22)}
+
+  /* countdown subtle wash sits fine on dark; nothing to change there */
+
+  /* ============================================================
+     COVER DECORATIONS — real flowers, butterflies & dove
+     ============================================================ */
+
+  /* hide the retired emoji decorations if any markup lingers */
+  .cover-corner,.env-floral,.env-butterfly{display:none !important}
+
+  /* ---- Side bouquets ---- */
+  .cover-flora{
+    position:absolute;left:50%;top:50%;
+    width:min(478px,97vw);height:360px;
+    transform:translate(-50%,-50%);
+    pointer-events:none;z-index:2;
+    transition:opacity 1.1s ease;
+  }
+  .flora{
+    position:absolute;top:50%;
+    width:clamp(118px,33vw,168px);
+    opacity:0;will-change:transform,opacity;
+  }
+  .flora img{
+    display:block;width:100%;height:auto;
+    filter:drop-shadow(0 12px 24px rgba(28,18,22,0.42));
+  }
+  .flora-bob{animation:floraBob 6s ease-in-out 2.2s infinite}
+  .flora-right .flora-bob{animation-duration:6.8s;animation-delay:2.6s}
+  @keyframes floraBob{
+    0%,100%{transform:translateY(0) rotate(0deg)}
+    50%{transform:translateY(-15px) rotate(1.6deg)}
+  }
+  /* resting (off-screen) positions */
+  .flora-left{left:-52px;transform:translate(-70px,-50%)}
+  .flora-right{right:-52px;transform:translate(70px,-50%) scaleX(-1)}
+  /* float-in once cover gains .flora-in */
+  .cover.flora-in .flora-left{
+    opacity:1;transform:translate(0,-50%);
+    transition:transform 2.3s cubic-bezier(0.22,0.7,0.25,1) 0.25s, opacity 1.7s ease 0.25s;
+  }
+  .cover.flora-in .flora-right{
+    opacity:1;transform:translate(0,-50%) scaleX(-1);
+    transition:transform 2.3s cubic-bezier(0.22,0.7,0.25,1) 0.45s, opacity 1.7s ease 0.45s;
+  }
+
+  /* ---- Butterflies + dove ---- */
+  .cover-fauna{position:absolute;inset:0;pointer-events:none;z-index:6}
+  .bfly{position:absolute;will-change:transform}
+  .bfly img{
+    display:block;width:100%;height:auto;
+    transform-origin:50% 50%;
+    animation:bflyFlap 0.62s ease-in-out infinite;
+    filter:drop-shadow(0 5px 9px rgba(30,18,22,0.3));
+  }
+  @keyframes bflyFlap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0.66)}}
+  .bfly1{width:clamp(56px,15vw,80px);left:10%;top:23%;animation:flyPath1 14s ease-in-out infinite}
+  .bfly2{width:clamp(46px,12.5vw,66px);right:9%;top:33%;animation:flyPath2 12s ease-in-out infinite}
+  .bfly3{width:clamp(42px,11vw,60px);left:15%;bottom:21%;animation:flyPath3 16s ease-in-out infinite}
+  @keyframes flyPath1{
+    0%,100%{transform:translate(0,0) rotate(-5deg)}
+    25%{transform:translate(34px,-34px) rotate(7deg)}
+    50%{transform:translate(74px,-6px) rotate(-3deg)}
+    75%{transform:translate(28px,30px) rotate(6deg)}
+  }
+  @keyframes flyPath2{
+    0%,100%{transform:translate(0,0) rotate(5deg)}
+    30%{transform:translate(-40px,28px) rotate(-6deg)}
+    60%{transform:translate(-70px,-18px) rotate(4deg)}
+    80%{transform:translate(-26px,-40px) rotate(-5deg)}
+  }
+  @keyframes flyPath3{
+    0%,100%{transform:translate(0,0) rotate(-3deg)}
+    33%{transform:translate(40px,-26px) rotate(6deg)}
+    66%{transform:translate(86px,12px) rotate(-4deg)}
+  }
+  .dove{
+    position:absolute;top:5%;right:7%;
+    width:clamp(82px,22vw,120px);
+    z-index:6;pointer-events:none;
+    animation:doveFloat 7s ease-in-out infinite;
+    will-change:transform;
+  }
+  .dove img{
+    display:block;width:100%;height:auto;
+    filter:drop-shadow(0 9px 18px rgba(20,14,18,0.32));
+  }
+  @keyframes doveFloat{
+    0%,100%{transform:translateY(0) rotate(-2.5deg)}
+    50%{transform:translateY(-20px) rotate(2.5deg)}
+  }
+
+  /* ---- on open: flowers fade away, butterflies & dove fly off ---- */
+  .cover.opening .cover-flora{opacity:0}
+  .cover.opening .bfly,
+  .cover.opening .dove{animation:none}
+  .cover.opening .bfly img{animation:none}
+  .cover.opening .bfly1{transform:translate(-130px,-180px) rotate(-32deg);opacity:0;transition:transform 1.5s ease-in,opacity 1.3s ease}
+  .cover.opening .bfly2{transform:translate(140px,-150px) rotate(28deg);opacity:0;transition:transform 1.5s ease-in,opacity 1.3s ease}
+  .cover.opening .bfly3{transform:translate(-120px,150px) rotate(-22deg);opacity:0;transition:transform 1.5s ease-in,opacity 1.3s ease}
+  .cover.opening .dove{transform:translate(60px,-240px) rotate(-10deg) scale(1.05);opacity:0;transition:transform 1.6s ease-in,opacity 1.4s ease}
+
+  /* ============ SECTION BUTTERFLIES — flying through every section ============ */
+  .sb{
+    position:absolute;
+    pointer-events:none;
+    z-index:4;
+    width:clamp(34px,8vw,46px);
+    will-change:transform;
+    opacity:0.95;
+  }
+  .sb img{
+    display:block;width:100%;height:auto;
+    transform-origin:50% 50%;
+    animation:sb-flap 0.7s ease-in-out infinite;
+    filter:drop-shadow(0 5px 9px rgba(20,14,18,0.32));
+  }
+  .sb.small{width:clamp(26px,6.5vw,36px)}
+  .sb.tiny{width:clamp(22px,5.5vw,30px)}
+  @keyframes sb-flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0.6)}}
+
+  /* gentle drift paths */
+  .sb-fly-a{animation:sb-path-a 14s ease-in-out infinite}
+  .sb-fly-b{animation:sb-path-b 16s ease-in-out infinite}
+  .sb-fly-c{animation:sb-path-c 18s ease-in-out infinite}
+  .sb-fly-d{animation:sb-path-d 13s ease-in-out infinite}
+  .sb-fly-e{animation:sb-path-e 17s ease-in-out infinite}
+
+  @keyframes sb-path-a{
+    0%,100%{transform:translate(0,0) rotate(-4deg)}
+    25%{transform:translate(26px,-22px) rotate(8deg)}
+    50%{transform:translate(58px,-4px) rotate(-4deg)}
+    75%{transform:translate(22px,20px) rotate(6deg)}
+  }
+  @keyframes sb-path-b{
+    0%,100%{transform:translate(0,0) rotate(5deg)}
+    30%{transform:translate(-30px,18px) rotate(-6deg)}
+    60%{transform:translate(-54px,-12px) rotate(4deg)}
+    85%{transform:translate(-18px,-28px) rotate(-5deg)}
+  }
+  @keyframes sb-path-c{
+    0%,100%{transform:translate(0,0) rotate(-3deg)}
+    33%{transform:translate(32px,-26px) rotate(6deg)}
+    66%{transform:translate(64px,10px) rotate(-3deg)}
+  }
+  @keyframes sb-path-d{
+    0%,100%{transform:translate(0,0) rotate(3deg)}
+    40%{transform:translate(-22px,-28px) rotate(-6deg)}
+    70%{transform:translate(16px,-42px) rotate(4deg)}
+  }
+  @keyframes sb-path-e{
+    0%,100%{transform:translate(0,0) rotate(-5deg)}
+    25%{transform:translate(38px,16px) rotate(5deg)}
+    50%{transform:translate(8px,38px) rotate(-3deg)}
+    75%{transform:translate(-24px,16px) rotate(6deg)}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .flora-bob,.bfly img,.bfly,.dove,.sb,.sb img{animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<template id="__bundler_thumbnail" data-bg-color="#36422c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#36422c"/>
+    <rect x="180" y="120" width="840" height="560" fill="none" stroke="#c9a84c" stroke-width="2" opacity="0.5"/>
+    <rect x="210" y="150" width="780" height="500" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.35"/>
+    <text x="600" y="360" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="120" fill="#fdfaf6">T</text>
+    <text x="600" y="420" text-anchor="middle" font-family="cursive" font-size="80" fill="#c9a84c">&amp;</text>
+    <text x="600" y="540" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="120" fill="#fdfaf6">D</text>
+    <text x="600" y="640" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#c9a84c" letter-spacing="8">12 · 12 · 2027</text>
+  </svg>
+</template>
+
+<!-- AURORA BACKGROUND -->
+<div class="aurora" aria-hidden="true">
+  <div class="aurora-blob b1"></div>
+  <div class="aurora-blob b2"></div>
+  <div class="aurora-blob b3"></div>
+  <div class="aurora-blob b4"></div>
+</div>
+
+<!-- PETAL CANVAS -->
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- FILM GRAIN -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- COVER PAGE -->
+<div class="cover" id="cover">
+  <div class="cover-glow" aria-hidden="true"></div>
+  <div class="cover-stars"></div>
+  <div class="cover-bokeh" aria-hidden="true">
+    <span class="bk k1"></span><span class="bk k2"></span><span class="bk k3"></span>
+    <span class="bk k4"></span><span class="bk k5"></span><span class="bk k6"></span>
+    <span class="bk k7"></span>
+  </div>
+  <div class="cover-vignette" aria-hidden="true"></div>
+
+  <!-- Side bouquets — float in toward the envelope on load, fade out on open -->
+  <div class="cover-flora" aria-hidden="true">
+    <div class="flora flora-left"><div class="flora-bob"><img src="images/floral-spray.png" alt=""></div></div>
+    <div class="flora flora-right"><div class="flora-bob"><img src="images/floral-spray.png" alt=""></div></div>
+  </div>
+
+  <div class="cover-sparkles" aria-hidden="true">
+    <span class="spark s1">✦</span>
+    <span class="spark s2">✨</span>
+    <span class="spark s3">✦</span>
+    <span class="spark s4">✨</span>
+    <span class="spark s5">✦</span>
+  </div>
+
+  <div class="cover-inner">
+    <div class="cover-eyebrow">We&rsquo;re Getting Married</div>
+    <div class="cover-gold-divider"></div>
+
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open invitation">
+      <div class="env-glow" aria-hidden="true"></div>
+      <div class="env-body"></div>
+      <div class="env-letter">
+        <div class="pk">T<span class="amp">&amp;</span>D</div>
+        <div class="pk-date">12 · 12 · 2027</div>
+      </div>
+      <div class="env-front" aria-hidden="true"></div>
+      <div class="env-ribbon" aria-hidden="true"></div>
+      <div class="env-flap" aria-hidden="true"></div>
+      <div class="env-seal" aria-hidden="true"><span class="seal-mono">T&amp;D</span></div>
+      <span class="env-petal-up p1" aria-hidden="true"></span>
+      <span class="env-petal-up p2" aria-hidden="true"></span>
+      <span class="env-petal-up p3" aria-hidden="true"></span>
+      <span class="env-petal-up p4" aria-hidden="true"></span>
+      <span class="env-petal-up p5" aria-hidden="true"></span>
+    </div>
+
+    <button class="open-btn" id="openBtn" aria-label="เปิดการ์ดเชิญ">
+      <span class="emoji" aria-hidden="true">💌</span>
+            <span data-i18n="openBtn">เปิดการ์ด</span>
+    </button>
+
+    <div class="cover-hint">tap envelope or button to open</div>
+  </div>
+
+  <!-- Butterflies fluttering around + a hovering dove -->
+  <div class="cover-fauna" aria-hidden="true">
+    <div class="bfly bfly1"><img src="images/bf-pink.png" alt=""></div>
+    <div class="bfly bfly2"><img src="images/bf-burgundy.png" alt=""></div>
+    <div class="bfly bfly3"><img src="images/bf-sage.png" alt=""></div>
+    <div class="dove"><img src="images/dove.png" alt=""></div>
+  </div>
+</div>
+
+<!-- CURTAIN -->
+<div class="curtain left" id="curtainL"></div>
+<div class="curtain right" id="curtainR"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgm" loop preload="auto" onerror="console.log('Audio media error:', this.error)">
+  <source src="audio/bgm.mp3" type="audio/mpeg">
+</audio>
+
+<!-- AUDIO TOGGLE -->
+<button class="audio-toggle" id="audioToggle" aria-label="เปิด/ปิดเพลง" aria-pressed="false" data-tip="เปิดเพลง">♪</button>
+
+<!-- MAIN APP -->
+<div class="app">
+  <div class="content">
+
+    <!-- HERO -->
+    <section class="section hero" id="hero">
+      <div class="sb sb-fly-a" style="top:7%;right:8%;animation-delay:-2s" aria-hidden="true"><img src="images/bf-pink.png" alt=""></div>
+      <div class="sb small sb-fly-b" style="bottom:14%;left:6%;animation-delay:-6s" aria-hidden="true"><img src="images/bf-sage.png" alt=""></div>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <svg class="lang-globe" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>
+        </svg>
+        <span class="lang-toggle-label" id="langToggleLabel">English</span>
+      </button>
+      <div class="hero-eyebrow reveal" style="font-size: 60px; line-height: 0.3">Save the Date</div>
+      <div class="hero-th-label reveal" data-i18n="heroLabel" style="font-size: 30px; text-align: center; line-height: 2.35; margin: 0px 0px 110px">งานมงคลสมรส
+
+</div>
+
+      <div class="hero-photo reveal" role="img" aria-label="รูปคู่บ่าวสาว" style="height: 323px">
+        <div class="ring-outer" aria-hidden="true"></div>
+        <div class="ring-inner" aria-hidden="true"></div>
+        <div class="hero-photo-inner" aria-hidden="true">
+          <img src="images/hero.jpg" alt="" loading="lazy" style="object-fit: cover; width: 226px; padding: 0px; margin: 0px; border-width: 1px 1px 6px; border-style: solid; border-radius: 1px; opacity: 1; height: 293px" />
+        </div>
+        <div class="hp-deco hp-wreath" aria-hidden="true"><div class="hp-bob"><img src="images/fl-wreath.png" alt=""></div></div>
+      </div>
+
+      <div class="hero-names stagger" style="height: 301px">
+        <span class="hero-name" style="line-height: 1.9; height: 77px; width: 425px; text-align: center; letter-spacing: 0.5px; font-weight: 500; margin: 0px; padding: 0px">
+
+
+
+Porawat</span>
+        <span class="hero-nick">Top</span>
+        <span class="hero-name th">ปรวรรษ จันทา</span>
+        <span class="hero-amp">&amp;</span>
+        <span class="hero-name">Karinthorn</span>
+        <span class="hero-nick">Dream</span>
+        <span class="hero-name th">ครินทร์ธร ชุ่มอ่อง</span>
+      </div>
+
+      <div class="hero-date-badge reveal">
+        <div class="badge-day">Saturday</div>
+        <div class="badge-date">12<span class="dot">·</span>12<span class="dot">·</span>27</div>
+        <div class="badge-month" data-i18n="badgeMonth">December · ธันวาคม</div>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="section countdown-section" id="countdown-section">
+      <div class="sb sb-fly-c" style="top:14%;right:7%;animation-delay:-3s" aria-hidden="true"><img src="images/bf-burgundy.png" alt=""></div>
+      <div class="wave-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 24" preserveAspectRatio="none">
+          <path d="M0,12 Q35,2 70,12 T140,12 T210,12 T280,12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+          <circle cx="140" cy="12" r="2.5" fill="#c9a84c"/>
+          <circle cx="70" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="210" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+        </svg>
+      </div>
+      <h2 class="section-title reveal">Counting the Days</h2>
+      <div class="section-subtitle reveal" data-i18n="cdSub">นับถอยหลังสู่วันสำคัญ</div>
+      <div class="divider reveal">
+        <span class="line"></span>
+        <span class="diamond small"></span>
+        <span class="diamond"></span>
+        <span class="diamond small"></span>
+        <span class="line"></span>
+      </div>
+      <div class="countdown stagger" id="countdown">
+        <div class="flip"><span class="flip-num" id="cd-d"><span class="digit">000</span></span><span class="flip-label" data-i18n="lblDays">วัน</span></div>
+        <div class="cd-sep"><span></span><span></span></div>
+        <div class="flip"><span class="flip-num" id="cd-h"><span class="digit">00</span></span><span class="flip-label" data-i18n="lblHours">ชม.</span></div>
+        <div class="cd-sep"><span></span><span></span></div>
+        <div class="flip"><span class="flip-num" id="cd-m"><span class="digit">00</span></span><span class="flip-label" data-i18n="lblMins">นาที</span></div>
+        <div class="cd-sep"><span></span><span></span></div>
+        <div class="flip"><span class="flip-num" id="cd-s"><span class="digit">00</span></span><span class="flip-label" data-i18n="lblSecs">วินาที</span></div>
+      </div>
+    </section>
+
+    <!-- VENUE -->
+    <section class="section" id="venue-section">
+      <div class="sb small sb-fly-d" style="top:18%;left:6%;animation-delay:-7s" aria-hidden="true"><img src="images/bf-pink.png" alt=""></div>
+      <div class="sb tiny sb-fly-e" style="bottom:12%;right:8%;animation-delay:-4s" aria-hidden="true"><img src="images/bf-sage.png" alt=""></div>
+      <div class="wave-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 24" preserveAspectRatio="none">
+          <path d="M0,12 Q35,22 70,12 T140,12 T210,12 T280,12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+          <circle cx="140" cy="12" r="2.5" fill="#c9a84c"/>
+          <circle cx="70" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="210" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+        </svg>
+      </div>
+      <h2 class="section-title reveal" style="text-align:center" data-i18n="venueTitle">สถานที่จัดงาน</h2>
+      <div class="divider reveal" style="margin-bottom:30px">
+        <span class="line"></span>
+        <span class="diamond small"></span>
+        <span class="diamond"></span>
+        <span class="diamond small"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="venue-card reveal">
+        <div class="venue-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </div>
+        <div class="venue-name">Suwanna Riverside Chainat</div>
+        <div class="venue-name-th">โรงแรม สุวรรณาริเวอร์ไซต์ชัยนาท</div>
+        <div class="venue-address" data-i18n="venueAddr">
+          878 ซอย 7 ถนนริมแม่น้ำเจ้าพระยา<br>
+          ตำบลบ้านกล้วย อำเภอเมือง<br>
+          จังหวัดชัยนาท 17000
+        </div>
+
+        <div class="divider venue-divider">
+          <span class="line"></span>
+          <span class="diamond small"></span>
+          <span class="line"></span>
+        </div>
+
+        <div class="venue-time">17:00 – 22:00</div>
+        <div class="venue-time-label" data-i18n="venueTimeLabel">งานเลี้ยงฉลองมงคลสมรส</div>
+
+        <a class="map-btn" href="https://maps.app.goo.gl/9L7TzSBiwJ2FTMsL8" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Google Maps">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+          <span data-i18n="mapBtn">เปิดแผนที่</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SCHEDULE / TIMELINE -->
+    <section class="section schedule-section" id="schedule-section">
+      <div class="sb sb-fly-e" style="top:9%;right:5%;animation-delay:-1s" aria-hidden="true"><img src="images/bf-sage.png" alt=""></div>
+      <div class="sb tiny sb-fly-b" style="top:54%;left:4%;animation-delay:-9s" aria-hidden="true"><img src="images/bf-burgundy.png" alt=""></div>
+      <div class="wave-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 24" preserveAspectRatio="none">
+          <path d="M0,12 Q35,2 70,12 T140,12 T210,12 T280,12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+          <circle cx="140" cy="12" r="2.5" fill="#c9a84c"/>
+          <circle cx="70" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="210" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+        </svg>
+      </div>
+      <h2 class="section-title reveal">กำหนดการ</h2>
+      <div class="section-subtitle reveal">Reception Schedule</div>
+      <div class="divider reveal">
+        <span class="line"></span>
+        <span class="diamond small"></span>
+        <span class="diamond"></span>
+        <span class="diamond small"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="schedule-list">
+        <div class="sch-cap top" aria-hidden="true"></div>
+
+        <div class="sch-item">
+          <div class="sch-time">17:00<small>น.</small></div>
+          <div class="sch-marker"></div>
+          <div class="sch-content">
+            <div class="sch-title">ลงทะเบียน &amp; ต้อนรับแขก</div>
+            <div class="sch-sub">Welcome Reception</div>
+          </div>
+        </div>
+
+        <div class="sch-item">
+          <div class="sch-time">17:30<small>น.</small></div>
+          <div class="sch-marker"></div>
+          <div class="sch-content">
+            <div class="sch-title">ถ่ายภาพร่วมกับคู่บ่าวสาว</div>
+            <div class="sch-sub">Photo Session</div>
+          </div>
+        </div>
+
+        <div class="sch-item highlight">
+          <div class="sch-time">18:00<small>น.</small></div>
+          <div class="sch-marker diamond"></div>
+          <div class="sch-content">
+            <div class="sch-title">พิธีเปิดงาน &amp; เดินเข้างาน</div>
+            <div class="sch-sub">Ceremony Begins</div>
+          </div>
+        </div>
+
+        <div class="sch-item">
+          <div class="sch-time">18:30<small>น.</small></div>
+          <div class="sch-marker"></div>
+          <div class="sch-content">
+            <div class="sch-title">กล่าวต้อนรับ &amp; อวยพรคู่บ่าวสาว</div>
+            <div class="sch-sub">Welcome Speech &amp; Toast</div>
+          </div>
+        </div>
+
+        <div class="sch-item">
+          <div class="sch-time">19:00<small>น.</small></div>
+          <div class="sch-marker"></div>
+          <div class="sch-content">
+            <div class="sch-title">รับประทานอาหารค่ำ</div>
+            <div class="sch-sub">Dinner Served</div>
+          </div>
+        </div>
+
+        <div class="sch-item highlight">
+          <div class="sch-time">20:00<small>น.</small></div>
+          <div class="sch-marker diamond"></div>
+          <div class="sch-content">
+            <div class="sch-title">ตัดเค้กแต่งงาน</div>
+            <div class="sch-sub">Cake Cutting Ceremony</div>
+          </div>
+        </div>
+
+        <div class="sch-item">
+          <div class="sch-time">20:30<small>น.</small></div>
+          <div class="sch-marker"></div>
+          <div class="sch-content">
+            <div class="sch-title">เต้นรำเปิดฟลอร์</div>
+            <div class="sch-sub">First Dance</div>
+          </div>
+        </div>
+
+        <div class="sch-item">
+          <div class="sch-time">21:00<small>น.</small></div>
+          <div class="sch-marker"></div>
+          <div class="sch-content">
+            <div class="sch-title">โยนช่อดอกไม้</div>
+            <div class="sch-sub">Bouquet Toss</div>
+          </div>
+        </div>
+
+        <div class="sch-item">
+          <div class="sch-time">21:30<small>น.</small></div>
+          <div class="sch-marker"></div>
+          <div class="sch-content">
+            <div class="sch-title">ถ่ายภาพหมู่ร่วมกัน</div>
+            <div class="sch-sub">Group Photo</div>
+          </div>
+        </div>
+
+        <div class="sch-item highlight">
+          <div class="sch-time">22:00<small>น.</small></div>
+          <div class="sch-marker diamond"></div>
+          <div class="sch-content">
+            <div class="sch-title">ปิดงาน &amp; ส่งแขก</div>
+            <div class="sch-sub">Farewell</div>
+          </div>
+        </div>
+
+        <div class="sch-cap bot" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section story-section" id="story-section">
+      <div class="sb sb-fly-a" style="top:11%;left:7%;animation-delay:-7s" aria-hidden="true"><img src="images/bf-burgundy.png" alt=""></div>
+      <div class="sb small sb-fly-c" style="bottom:18%;right:6%;animation-delay:-3s" aria-hidden="true"><img src="images/bf-pink.png" alt=""></div>
+      <div class="parallax-bg bg-story" data-speed="0.3"></div>
+      <div class="wave-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 24" preserveAspectRatio="none">
+          <path d="M0,12 Q35,2 70,12 T140,12 T210,12 T280,12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+          <circle cx="140" cy="12" r="2.5" fill="#c9a84c"/>
+          <circle cx="70" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="210" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+        </svg>
+      </div>
+      <h2 class="section-title reveal">Our Story</h2>
+      <div class="section-subtitle reveal" data-i18n="storySub">เรื่องราวของเรา</div>
+      <div class="divider reveal">
+        <span class="line"></span>
+        <span class="diamond small"></span>
+        <span class="diamond"></span>
+        <span class="diamond small"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="story-quote reveal">
+        <p class="story-text" data-i18n="storyText">
+          จากวันแรกที่ได้พบกัน สู่วันที่เรา<br>
+          เลือกเดินบนเส้นทางเดียวกัน<br>
+          ด้วย<strong>ความรัก ความเข้าใจ</strong><br>
+          และคำสัญญาที่จะดูแลกันตลอดไป
+        </p>
+        <div class="story-signature">— with love —</div>
+      </div>
+    </section>
+
+    <!-- MOMENTS -->
+    <section class="section moments-section" id="moments-section">
+      <div class="sb sb-fly-b" style="top:8%;right:5%;animation-delay:-4s" aria-hidden="true"><img src="images/bf-pink.png" alt=""></div>
+      <div class="sb tiny sb-fly-d" style="top:62%;left:5%;animation-delay:-11s" aria-hidden="true"><img src="images/bf-sage.png" alt=""></div>
+      <div class="wave-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 24" preserveAspectRatio="none">
+          <path d="M0,12 Q35,2 70,12 T140,12 T210,12 T280,12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+          <circle cx="140" cy="12" r="2.5" fill="#c9a84c"/>
+          <circle cx="70" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="210" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="moments-eyebrow reveal">our moments</div>
+      <h2 class="section-title reveal">Together</h2>
+      <div class="section-subtitle reveal" data-i18n="momentsSub">ทุกช่วงเวลาที่เรามีกัน</div>
+      <div class="divider reveal">
+        <span class="line"></span>
+        <span class="diamond small"></span>
+        <span class="diamond"></span>
+        <span class="diamond small"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="moments-grid stagger">
+        <div class="m-frame" data-caption="just us">
+          <div class="photo"><img src="images/m1.jpg" alt="คู่บ่าวสาวถ่ายรูปหน้ากระจก" loading="lazy"/></div>
+        </div>
+        <div class="m-frame" data-caption="adventure">
+          <div class="photo"><img src="images/m2.jpg" alt="คู่บ่าวสาวพายเรือจับมือกัน" loading="lazy"/></div>
+        </div>
+        <div class="m-frame" data-caption="run with me">
+          <div class="photo"><img src="images/m3.jpg" alt="วิ่งมาราธอนด้วยกัน" loading="lazy"/></div>
+        </div>
+        <div class="m-frame" data-caption="you &amp; me">
+          <div class="photo"><img src="images/m4.jpg" alt="คู่บ่าวสาวเซลฟี่หลังซ้อม" loading="lazy"/></div>
+        </div>
+        <div class="m-frame" data-caption="sweet days">
+          <div class="photo"><img src="images/m5.jpg" alt="คู่บ่าวสาวเซลฟี่ที่คาเฟ่" loading="lazy"/></div>
+        </div>
+        <div class="m-frame" data-caption="silly &amp; sweet">
+          <div class="photo"><img src="images/m6.jpg" alt="คู่บ่าวสาวเซลฟี่หน้าตลก" loading="lazy"/></div>
+        </div>
+      </div>
+
+      <div class="moments-foot reveal" data-i18n="momentsFoot">— และอีกหลายความทรงจำที่กำลังจะเกิดขึ้น —</div>
+    </section>
+
+    <!-- POLAROID GALLERY (template — replace img src with real photos) -->
+    <section class="section gallery-section" id="gallery-section">
+      <div class="sb small sb-fly-c" style="top:10%;left:6%;animation-delay:-8s" aria-hidden="true"><img src="images/bf-sage.png" alt=""></div>
+      <div class="sb tiny sb-fly-a" style="bottom:16%;right:4%;animation-delay:-2s" aria-hidden="true"><img src="images/bf-burgundy.png" alt=""></div>
+      <div class="wave-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 24" preserveAspectRatio="none">
+          <path d="M0,12 Q35,2 70,12 T140,12 T210,12 T280,12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+          <circle cx="140" cy="12" r="2.5" fill="#c9a84c"/>
+          <circle cx="70" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="210" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="moments-eyebrow reveal">moments we cherish</div>
+      <h2 class="section-title reveal">ภาพความทรงจำ</h2>
+      <div class="section-subtitle reveal">Moments We Cherish</div>
+      <div class="divider reveal">
+        <span class="line"></span>
+        <span class="diamond small"></span>
+        <span class="diamond"></span>
+        <span class="diamond small"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- รูปที่ 1 — portrait — แทนที่ src ด้วยรูปจริง -->
+        <div class="gp-frame">
+          <div class="gp-photo portrait">
+            <img data-replace-me alt="ภาพความทรงจำที่ 1" loading="lazy" onload="this.parentElement.classList.add('has-img')"/>
+            <div class="gp-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5l-1.5 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4z"/>
+                <circle cx="12" cy="13" r="3.5"/>
+              </svg>
+              <div class="gp-label">รูปที่ 1</div>
+            </div>
+          </div>
+          <div class="gp-caption">วันแรกที่พบกัน</div>
+        </div>
+
+        <!-- รูปที่ 2 — landscape — แทนที่ src ด้วยรูปจริง -->
+        <div class="gp-frame">
+          <div class="gp-photo landscape">
+            <img data-replace-me alt="ภาพความทรงจำที่ 2" loading="lazy" onload="this.parentElement.classList.add('has-img')"/>
+            <div class="gp-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5l-1.5 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4z"/>
+                <circle cx="12" cy="13" r="3.5"/>
+              </svg>
+              <div class="gp-label">รูปที่ 2</div>
+            </div>
+          </div>
+          <div class="gp-caption">ช่วงเวลาที่ดี</div>
+        </div>
+
+        <!-- รูปที่ 3 — portrait — แทนที่ src ด้วยรูปจริง -->
+        <div class="gp-frame">
+          <div class="gp-photo portrait">
+            <img data-replace-me alt="ภาพความทรงจำที่ 3" loading="lazy" onload="this.parentElement.classList.add('has-img')"/>
+            <div class="gp-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5l-1.5 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4z"/>
+                <circle cx="12" cy="13" r="3.5"/>
+              </svg>
+              <div class="gp-label">รูปที่ 3</div>
+            </div>
+          </div>
+          <div class="gp-caption">ด้วยกันเสมอ</div>
+        </div>
+
+        <!-- รูปที่ 4 — landscape — แทนที่ src ด้วยรูปจริง -->
+        <div class="gp-frame">
+          <div class="gp-photo landscape">
+            <img data-replace-me alt="ภาพความทรงจำที่ 4" loading="lazy" onload="this.parentElement.classList.add('has-img')"/>
+            <div class="gp-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5l-1.5 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4z"/>
+                <circle cx="12" cy="13" r="3.5"/>
+              </svg>
+              <div class="gp-label">รูปที่ 4</div>
+            </div>
+          </div>
+          <div class="gp-caption">ใจถึงใจ</div>
+        </div>
+
+        <!-- รูปที่ 5 — portrait — แทนที่ src ด้วยรูปจริง -->
+        <div class="gp-frame">
+          <div class="gp-photo portrait">
+            <img data-replace-me alt="ภาพความทรงจำที่ 5" loading="lazy" onload="this.parentElement.classList.add('has-img')"/>
+            <div class="gp-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5l-1.5 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4z"/>
+                <circle cx="12" cy="13" r="3.5"/>
+              </svg>
+              <div class="gp-label">รูปที่ 5</div>
+            </div>
+          </div>
+          <div class="gp-caption">รักนี้นิรันดร์</div>
+        </div>
+
+        <!-- รูปที่ 6 — landscape — แทนที่ src ด้วยรูปจริง -->
+        <div class="gp-frame">
+          <div class="gp-photo landscape">
+            <img data-replace-me alt="ภาพความทรงจำที่ 6" loading="lazy" onload="this.parentElement.classList.add('has-img')"/>
+            <div class="gp-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5l-1.5 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4z"/>
+                <circle cx="12" cy="13" r="3.5"/>
+              </svg>
+              <div class="gp-label">รูปที่ 6</div>
+            </div>
+          </div>
+          <div class="gp-caption">ตลอดไป</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILIES -->
+    <section class="section families-section" id="families-section">
+      <div class="sb sb-fly-d" style="top:13%;right:6%;animation-delay:-2s" aria-hidden="true"><img src="images/bf-burgundy.png" alt=""></div>
+      <div class="sb tiny sb-fly-b" style="bottom:14%;left:7%;animation-delay:-9s" aria-hidden="true"><img src="images/bf-pink.png" alt=""></div>
+      <div class="parallax-bg bg-fam" data-speed="0.2"></div>
+      <div class="wave-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 24" preserveAspectRatio="none">
+          <path d="M0,12 Q35,22 70,12 T140,12 T210,12 T280,12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+          <circle cx="140" cy="12" r="2.5" fill="#c9a84c"/>
+          <circle cx="70" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="210" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+        </svg>
+      </div>
+      <h2 class="section-title reveal">The Families</h2>
+      <div class="section-subtitle reveal" data-i18n="familiesSub">ด้วยความยินดีจากครอบครัว</div>
+      <div class="divider reveal">
+        <span class="line"></span>
+        <span class="diamond small"></span>
+        <span class="diamond"></span>
+        <span class="diamond small"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="families-grid stagger">
+        <div class="family-card">
+          <div class="family-icon">T</div>
+          <div class="family-role" data-i18n="roleGroom">เจ้าบ่าว</div>
+          <div class="family-name">Porawat Janta (Top)</div>
+          <div class="family-name-th">ปรวรรษ จันทา</div>
+        </div>
+        <div class="family-card">
+          <div class="family-icon">D</div>
+          <div class="family-role" data-i18n="roleBride">เจ้าสาว</div>
+          <div class="family-name">Karinthorn<br>Chum-ong (Dream)</div>
+          <div class="family-name-th">ครินทร์ธร ชุ่มอ่อง</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section class="section dresscode-section" id="dresscode-section">
+      <div class="sb sb-fly-e" style="top:9%;left:5%;animation-delay:-10s" aria-hidden="true"><img src="images/bf-pink.png" alt=""></div>
+      <div class="sb tiny sb-fly-a" style="top:48%;right:6%;animation-delay:-5s" aria-hidden="true"><img src="images/bf-sage.png" alt=""></div>
+      <div class="wave-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 24" preserveAspectRatio="none">
+          <path d="M0,12 Q35,22 70,12 T140,12 T210,12 T280,12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+          <circle cx="140" cy="12" r="2.5" fill="#c9a84c"/>
+          <circle cx="70" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="210" cy="12" r="1.2" fill="#c9a84c" opacity="0.5"/>
+        </svg>
+      </div>
+      <h2 class="section-title reveal">Dress Code</h2>
+      <div class="section-subtitle reveal">การแต่งกาย</div>
+      <div class="divider reveal">
+        <span class="line"></span>
+        <span class="diamond small"></span>
+        <span class="diamond"></span>
+        <span class="diamond small"></span>
+        <span class="line"></span>
+      </div>
+
+      <p class="dresscode-intro reveal">
+        ขอเชิญแขกทุกท่านแต่งกายในโทนสีที่กำหนด<br>
+        เพื่อความสวยงามและบรรยากาศของงาน
+      </p>
+
+      <div class="dresscode-swatches">
+        <div class="swatch-item">
+          <div class="swatch-circle" style="background:radial-gradient(circle at 38% 32%,#566648,#3d4f32 52%,#2c3a22);"></div>
+          <div class="swatch-name">เขียวเข้ม<em>Forest Green</em></div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-circle" style="background:radial-gradient(circle at 38% 32%,#cda0a8,#b88090 52%,#9e6272);"></div>
+          <div class="swatch-name">โอลด์โรส<em>Old Rose</em></div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-circle" style="background:radial-gradient(circle at 38% 32%,#f0c4ce,#e0a0b4 52%,#cc7e98);"></div>
+          <div class="swatch-name">ชมพูอ่อน<em>Blush Pink</em></div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-circle" style="background:radial-gradient(circle at 38% 32%,#faf4ea,#f0e8d6 52%,#ddd0b8);"></div>
+          <div class="swatch-name">ขาวงาช้าง<em>Off-White</em></div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-circle" style="background:radial-gradient(circle at 38% 32%,#e2ce9a,#c9a84c 52%,#a8892a);"></div>
+          <div class="swatch-name">ทอง<em>Gold</em></div>
+        </div>
+      </div>
+
+      <p class="dresscode-note reveal">
+        * กรุณาหลีกเลี่ยงชุดสีขาวล้วน &nbsp;·&nbsp; <strong>Smart Casual / Formal</strong>
+      </p>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section rsvp-section" id="rsvp-section">
+      <div class="sb small sb-fly-a" style="top:15%;right:10%;animation-delay:-4s" aria-hidden="true"><img src="images/bf-burgundy.png" alt=""></div>
+      <div class="sb tiny sb-fly-c" style="top:42%;left:9%;animation-delay:-8s" aria-hidden="true"><img src="images/bf-sage.png" alt=""></div>
+      <div class="wave-top" aria-hidden="true">
+        <svg viewBox="0 0 480 56" preserveAspectRatio="none">
+          <path d="M0,0 L0,32 Q60,56 120,32 T240,32 T360,32 T480,32 L480,0 Z" fill="#222a18"/>
+          <path d="M0,32 Q60,56 120,32 T240,32 T360,32 T480,32" fill="none" stroke="#c9a84c" stroke-width="0.8" opacity="0.6"/>
+        </svg>
+      </div>
+      <h2 class="section-title reveal" data-i18n="rsvpTitle">ร่วมเป็นเกียรติในงาน</h2>
+      <div class="divider reveal">
+        <span class="line" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></span>
+        <span class="diamond small"></span>
+        <span class="diamond"></span>
+        <span class="diamond small"></span>
+        <span class="line" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></span>
+      </div>
+
+      <p class="rsvp-text reveal" data-i18n="rsvpText">
+        กรุณายืนยันการเข้าร่วมงาน<br>
+        เพื่อเตรียมที่นั่งสำหรับท่านโดยเฉพาะ
+      </p>
+
+      <form class="rsvp-form reveal" id="rsvpForm" novalidate>
+        <label class="rsvp-field">
+          <span class="rsvp-label" data-i18n="lblName">ชื่อ-นามสกุล <em>*</em></span>
+          <input type="text" name="name" required autocomplete="name" placeholder="กรุณากรอกชื่อและนามสกุล" data-i18n-ph="phName">
+        </label>
+
+        <div class="rsvp-row">
+          <label class="rsvp-field rsvp-field-half">
+            <span class="rsvp-label" data-i18n="lblGuests">จำนวนที่นั่ง <em>*</em></span>
+            <input type="number" name="guests" min="1" max="10" value="1" required inputmode="numeric">
+          </label>
+          <label class="rsvp-field rsvp-field-half">
+            <span class="rsvp-label" data-i18n="lblPhone">เบอร์โทรศัพท์ <em>*</em></span>
+            <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="08X-XXX-XXXX">
+          </label>
+        </div>
+
+        <label class="rsvp-field">
+          <span class="rsvp-label" data-i18n="lblNote">หมายเหตุ</span>
+          <textarea name="note" rows="3" placeholder="แพ้อาหาร / ข้อความถึงคู่บ่าวสาว" data-i18n-ph="phNote"></textarea>
+        </label>
+
+        <div class="rsvp-error" id="rsvpError" role="alert" aria-live="polite"></div>
+
+        <button type="submit" class="rsvp-submit" id="rsvpSubmit">
+          <span class="rs-text" data-i18n="submitText">ยืนยันการเข้าร่วม</span>
+          <span class="rs-emoji" aria-hidden="true">💌</span>
+        </button>
+      </form>
+
+      <div class="rsvp-success" id="rsvpSuccess" hidden>
+        <div class="rsvp-check" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <circle class="rsvp-check-circle" cx="32" cy="32" r="28" fill="none" stroke="#c9a84c" stroke-width="2"/>
+            <path class="rsvp-check-tick" d="M18 33 L28 43 L47 22" fill="none" stroke="#fdfaf6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="rsvp-success-title" data-i18n="successTitle">ได้รับการยืนยันแล้ว</h3>
+        <p class="rsvp-success-sub" data-i18n="successSub">ขอบคุณมากนะคะ 🎉</p>
+        <p class="rsvp-success-meta" data-i18n="successMeta">แล้วเจอกันที่งานนะคะ</p>
+      </div>
+
+      <div class="gift-wrap reveal">
+        <button type="button" class="gift-btn" id="giftBtn" aria-haspopup="dialog" aria-controls="giftOverlay">
+          <span class="gift-emoji" aria-hidden="true">💝</span>
+          <span data-i18n="giftBtn">ร่วมยินดีกับบ่าวสาว</span>
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wave-top" aria-hidden="true" style="height:40px">
+        <svg viewBox="0 0 480 40" preserveAspectRatio="none">
+          <path d="M0,0 L0,22 Q60,40 120,22 T240,22 T360,22 T480,22 L480,0 Z" fill="#36422c"/>
+          <path d="M0,22 Q60,40 120,22 T240,22 T360,22 T480,22" fill="none" stroke="#c9a84c" stroke-width="0.8" opacity="0.5"/>
+        </svg>
+      </div>
+      <span class="heart" aria-hidden="true">Top &amp; Dream</span>
+      <div class="couple">Porawat &amp; Karinthorn</div>
+      <small>12 December 2027</small>
+      <small data-i18n="footerVenue">สุวรรณาริเวอร์ไซด์ชัยนาท · Thailand</small>
+      <div class="foot-flora foot-flora-l" aria-hidden="true"><div class="ff-bob"><img src="images/fl-tl.png" alt=""></div></div>
+      <div class="foot-flora foot-flora-r" aria-hidden="true"><div class="ff-bob"><img src="images/fl-tl.png" alt=""></div></div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- GIFT / QR POPUP -->
+<div class="gift-overlay" id="giftOverlay" role="dialog" aria-modal="true" aria-label="การ์ด QR Code ร่วมยินดีกับบ่าวสาว" hidden>
+  <div class="gift-modal">
+    <button type="button" class="gift-close" id="giftClose" aria-label="ปิด">&times;</button>
+    <div class="gift-card-slot">
+      <img id="giftCardImg" src="images/gift-qr.jpg" alt="การ์ดพร้อม QR Code สำหรับร่วมยินดีกับบ่าวสาว"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';this.parentElement.querySelector('.slot-text').style.display='block'">
+      <span class="slot-icon" style="display:none" aria-hidden="true">🎁</span>
+      <span class="slot-text" style="display:none">การ์ดพร้อม QR Code จะแสดงที่นี่<br>(images/gift-qr.jpg)</span>
+    </div>
+    <button type="button" class="gift-save" id="giftSave">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span class="gift-save-text" data-i18n="giftSave">บันทึกรูปลงเครื่อง</span>
+    </button>
+    <p class="gift-modal-note" data-i18n="giftNote">สแกน QR Code เพื่อร่วมโอนเงินแสดงความยินดี<br>ขอบคุณจากใจ Top &amp; Dream</p>
+  </div>
+</div>
+
+<script>
+/* ====== GIFT / QR MODAL ====== */
+(function(){
+  const overlay = document.getElementById('giftOverlay');
+  const openBtn = document.getElementById('giftBtn');
+  const closeBtn = document.getElementById('giftClose');
+  const saveBtn = document.getElementById('giftSave');
+  if(!overlay || !openBtn) return;
+  function open(){
+    overlay.hidden = false;
+    requestAnimationFrame(()=>overlay.classList.add('show'));
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    overlay.classList.remove('show');
+    document.body.style.overflow = '';
+    setTimeout(()=>{ overlay.hidden = true; }, 400);
+  }
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', e=>{ if(e.target === overlay) close(); });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && overlay.classList.contains('show')) close(); });
+
+  /* ---- Save QR card to device ---- */
+  const IMG_URL = 'images/gift-qr.jpg';
+  const FILE_NAME = 'QRCode-TopDream.jpg';
+  if(saveBtn){
+    const labelEl = saveBtn.querySelector('.gift-save-text');
+    const defaultLabel = labelEl ? labelEl.textContent : '';
+    let busy = false;
+
+    function flash(text, saved){
+      if(!labelEl) return;
+      labelEl.textContent = text;
+      if(saved) saveBtn.classList.add('saved');
+      setTimeout(()=>{
+        labelEl.textContent = defaultLabel;
+        saveBtn.classList.remove('saved');
+      }, 2600);
+    }
+    function downloadFallback(blob){
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = FILE_NAME;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 4000);
+    }
+
+    saveBtn.addEventListener('click', async ()=>{
+      if(busy) return;
+      busy = true;
+      try{
+        const res = await fetch(IMG_URL);
+        const blob = await res.blob();
+        const file = new File([blob], FILE_NAME, {type: blob.type || 'image/jpeg'});
+
+        // Prefer native share sheet (lets user save to Photos / Files on mobile)
+        if(navigator.canShare && navigator.canShare({files:[file]})){
+          try{
+            await navigator.share({files:[file], title:'ร่วมยินดีกับบ่าวสาว Top & Dream'});
+            flash('บันทึกแล้ว ♡', true);
+          }catch(shareErr){
+            // user cancelled share sheet — do nothing
+          }
+        }else{
+          downloadFallback(blob);
+          flash('บันทึกแล้ว ♡', true);
+        }
+      }catch(err){
+        console.log('Save QR error:', err);
+        // last-resort: open image in new tab so user can long-press to save
+        window.open(IMG_URL, '_blank');
+      }finally{
+        busy = false;
+      }
+    });
+  }
+})();
+</script>
+
+<script>
+/* ====== ENVIRONMENT ====== */
+const IS_TOUCH = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+const MAX_PETALS = IS_TOUCH ? 12 : 20;
+
+/* ====== AUDIO ENGINE ====== */
+const Audio = (function(){
+  const bgm = document.getElementById('bgm');
+  if(bgm) bgm.volume = 0.35;
+  let ctx = null;
+
+  // Per-source error detection
+  if(bgm){
+    bgm.querySelectorAll('source').forEach(s=>{
+      s.addEventListener('error', ()=>console.log('Source failed:', s.src));
+    });
+  }
+
+  function ensureCtx(){
+    try{
+      if(!ctx){
+        const C = window.AudioContext || window.webkitAudioContext;
+        if(!C) return null;
+        ctx = new C();
+      }
+      if(ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }catch(e){ return null; }
+  }
+
+  /* ===== Procedural Piano Ambient — fallback if MP3 fails ===== */
+  const Procedural = (function(){
+    let running = false;
+    let timer = null;
+    let masterGain = null;
+    // C major / A minor / F major / G major — classic wedding progression
+    // Notes in Hz, voiced as triads with octave bass
+    const chords = [
+      {bass:130.81, notes:[261.63, 329.63, 392.00]}, // C major: C(low) C E G
+      {bass:110.00, notes:[220.00, 261.63, 329.63]}, // A minor
+      {bass:87.31,  notes:[174.61, 220.00, 261.63]}, // F major
+      {bass:98.00,  notes:[196.00, 246.94, 293.66]}, // G major
+    ];
+    let idx = 0;
+
+    function pluck(freq, when, duration, gain, type){
+      const c = ctx; if(!c||!masterGain) return;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type||'triangle';
+      osc.frequency.setValueAtTime(freq, when);
+      // soft piano-like envelope: quick attack, slow decay
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(gain, when + 0.05);
+      g.gain.exponentialRampToValueAtTime(gain*0.4, when + duration*0.4);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+      // gentle low-pass for warmth
+      const lp = c.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 1800;
+      lp.Q.value = 0.7;
+      osc.connect(g).connect(lp).connect(masterGain);
+      osc.start(when);
+      osc.stop(when + duration + 0.05);
+      osc.onended = ()=>{ try{ osc.disconnect(); g.disconnect(); lp.disconnect(); }catch(e){} };
+    }
+
+    function playChord(){
+      const c = ctx; if(!c) return;
+      const t = c.currentTime;
+      const dur = 4.0;
+      const ch = chords[idx];
+      // Bass on beat 1
+      pluck(ch.bass, t,        dur, 0.12, 'triangle');
+      // Arpeggio: stagger the triad notes lightly
+      pluck(ch.notes[0], t+0.0, dur*0.85, 0.08, 'triangle');
+      pluck(ch.notes[1], t+0.5, dur*0.7,  0.07, 'sine');
+      pluck(ch.notes[2], t+1.0, dur*0.55, 0.06, 'sine');
+      // Sparkle: an octave-up note halfway
+      pluck(ch.notes[2]*2, t+2.0, 1.5, 0.04, 'sine');
+      idx = (idx+1) % chords.length;
+      timer = setTimeout(playChord, 3800);
+    }
+
+    function start(){
+      const c = ensureCtx(); if(!c) return false;
+      if(running) return true;
+      running = true;
+      masterGain = c.createGain();
+      masterGain.gain.value = 0.0001;
+      // Soft delay/reverb-ish feedback
+      const delay = c.createDelay(2.0);
+      delay.delayTime.value = 0.32;
+      const fb = c.createGain();
+      fb.gain.value = 0.32;
+      const wet = c.createGain();
+      wet.gain.value = 0.35;
+      masterGain.connect(delay);
+      delay.connect(fb).connect(delay);
+      delay.connect(wet).connect(c.destination);
+      masterGain.connect(c.destination);
+      // Fade in
+      masterGain.gain.exponentialRampToValueAtTime(0.8, c.currentTime + 1.5);
+      idx = 0;
+      playChord();
+      return true;
+    }
+    function stop(){
+      if(!running) return;
+      running = false;
+      if(timer){ clearTimeout(timer); timer = null; }
+      try{
+        if(masterGain && ctx){
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+          setTimeout(()=>{ try{ masterGain.disconnect(); }catch(e){} masterGain = null; }, 800);
+        }
+      }catch(e){}
+    }
+    return { start, stop, get running(){ return running; } };
+  })();
+
+  function bgmHealthy(){
+    if(!bgm) return false;
+    // networkState 3 = NETWORK_NO_SOURCE; readyState 0 = HAVE_NOTHING
+    return !(bgm.networkState === 3 && bgm.readyState === 0);
+  }
+
+  function startMusic(){
+    if(!bgm) {
+      Procedural.start();
+      return Promise.resolve('procedural');
+    }
+    try{
+      console.log('BGM play attempt');
+      const p = bgm.play();
+      if(p && p.then){
+        return p.then(()=>'mp3').catch(e=>{
+          console.log('BGM error:', e);
+          // MP3 failed → start procedural fallback
+          Procedural.start();
+          return 'procedural';
+        });
+      }
+      return Promise.resolve('mp3');
+    }catch(e){
+      console.log('BGM error:', e);
+      Procedural.start();
+      return Promise.resolve('procedural');
+    }
+  }
+  function pauseMusic(){
+    if(bgm){ try{ bgm.pause(); }catch(e){} }
+    Procedural.stop();
+  }
+  function isPlaying(){
+    if(bgm && !bgm.paused && !bgm.ended) return true;
+    if(Procedural.running) return true;
+    return false;
+  }
+
+  return {
+    startMusic, pauseMusic, isPlaying, ensureCtx, bgmHealthy,
+    _procedural: Procedural,
+  };
+})();
+
+/* ====== COVER OPEN ====== */
+(function(){
+  const cover = document.getElementById('cover');
+  const env = document.getElementById('envelope');
+  const openBtn = document.getElementById('openBtn');
+  const curtainL = document.getElementById('curtainL');
+  const curtainR = document.getElementById('curtainR');
+  const audioToggle = document.getElementById('audioToggle');
+
+  let opened = false;
+  function open(){
+    if(opened) return;
+    opened = true;
+    cover.classList.add('opening');   // flowers fade, butterflies & dove fly off
+    try{ Audio.ensureCtx(); }catch(e){}
+
+    // Start BGM IMMEDIATELY inside the user-gesture handler (autoplay policy)
+    const bgm = document.getElementById('bgm');
+    try{
+      console.log('BGM play attempt');
+      const p = bgm && bgm.play();
+      if(p && p.then){
+        p.then(()=>{
+          audioToggle.classList.add('playing');
+          audioToggle.textContent = '\u266B';
+          audioToggle.setAttribute('aria-pressed','true');
+          audioToggle.setAttribute('data-tip','ปิดเพลง');
+        }).catch(e=>{ console.log('BGM error:', e); /* user can tap toggle manually */ });
+      }
+    }catch(e){ console.log('BGM error:', e); }
+
+    env.classList.add('open');
+    setTimeout(()=>{
+      curtainL.classList.add('open');
+      curtainR.classList.add('open');
+    }, 2950);
+    setTimeout(()=>{
+      cover.classList.add('gone');
+      audioToggle.classList.add('show');
+      setTimeout(()=>{
+        document.querySelectorAll('#hero .reveal, #hero .stagger').forEach(el=>el.classList.add('in'));
+      }, 100);
+    }, 3650);
+  }
+  env.addEventListener('click', open);
+  openBtn.addEventListener('click', open);
+  env.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+
+  /* trigger the side bouquets to float in once the page is ready */
+  setTimeout(()=>cover.classList.add('flora-in'), 200);
+})();
+
+/* ====== PETAL CANVAS WITH PHYSICS ====== */
+(function(){
+  const cv = document.getElementById('petals');
+  const ctx = cv.getContext('2d', {alpha:true});
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let W, H;
+  function resize(){
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = W * DPR;
+    cv.height = H * DPR;
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  resize();
+
+  window.addEventListener('resize', resize, {passive:true});
+
+  const COLORS = ['#c9a84c','#e6cf8b','#e2b4c1','#c47d92','#fdfaf6'];
+  const petals = [];
+  function spawn(){
+    return {
+      x: Math.random()*W,
+      y: -20 - Math.random()*H*0.3,
+      vx: (Math.random()-0.5)*0.4,
+      vy: 0.3 + Math.random()*0.8,
+      r: 3 + Math.random()*5,
+      a: Math.random()*Math.PI*2,
+      va: (Math.random()-0.5)*0.03,
+      color: COLORS[Math.floor(Math.random()*COLORS.length)],
+      o: 0.4 + Math.random()*0.5,
+    };
+  }
+  for(let i=0;i<MAX_PETALS;i++){petals.push(spawn())}
+
+  function drawPetal(p){
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.a);
+    ctx.globalAlpha = p.o;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.ellipse(0,0, p.r, p.r*0.5, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.globalAlpha = p.o*0.4;
+    ctx.beginPath();
+    ctx.ellipse(0,0, p.r*0.6, p.r*0.25, 0, 0, Math.PI*2);
+    ctx.fillStyle = '#fdfaf6';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let running = true;
+  document.addEventListener('visibilitychange', ()=>{
+    running = !document.hidden;
+    if(running) requestAnimationFrame(tick);
+  });
+
+  function tick(){
+    if(!running) return;
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<petals.length;i++){
+      const p = petals[i];
+      p.vx += Math.sin(p.y*0.01 + p.a)*0.005;
+      p.vx *= 0.99;
+      p.vy *= 0.99;
+      p.vy += 0.005;
+      if(p.vy < 0.2) p.vy = 0.2;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.a += p.va;
+      if(p.y > H + 30 || p.x < -40 || p.x > W + 40){
+        petals[i] = spawn();
+      }
+      drawPetal(p);
+    }
+    requestAnimationFrame(tick);
+  }
+  // honor reduced motion
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    requestAnimationFrame(tick);
+  } else {
+    cv.style.display = 'none';
+  }
+})();
+
+/* ====== COUNTDOWN ====== */
+(function(){
+  const target = new Date('2027-12-12T17:00:00+07:00').getTime();
+  const elD = document.getElementById('cd-d');
+  const elH = document.getElementById('cd-h');
+  const elM = document.getElementById('cd-m');
+  const elS = document.getElementById('cd-s');
+  const prev = {d:'',h:'',m:'',s:''};
+
+  function update(el, val, key, pad){
+    const str = String(val).padStart(pad,'0');
+    if(prev[key] === str) return;
+    prev[key] = str;
+    const digit = el.querySelector('.digit');
+    digit.classList.remove('flip-anim');
+    void digit.offsetWidth;
+    digit.textContent = str;
+    digit.classList.add('flip-anim');
+  }
+
+  function tick(){
+    const now = Date.now();
+    let diff = target - now;
+    if(diff < 0) diff = 0;
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    update(elD, days, 'd', 3);
+    update(elH, hours, 'h', 2);
+    update(elM, mins, 'm', 2);
+    update(elS, secs, 's', 2);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* ====== REVEAL ON SCROLL (IntersectionObserver) ====== */
+(function(){
+  const targets = document.querySelectorAll('.reveal, .stagger, .gp-frame, .sch-item, .swatch-item');
+  if(!('IntersectionObserver' in window)){
+    targets.forEach(el=>el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -50px 0px'});
+  targets.forEach(el=>io.observe(el));
+})();
+
+/* ====== PARALLAX (rAF + ticking flag) ====== */
+(function(){
+  const bgs = document.querySelectorAll('.parallax-bg');
+  if(!bgs.length) return;
+  let ticking = false;
+  function update(){
+    const vh = window.innerHeight;
+    bgs.forEach(bg=>{
+      const speed = parseFloat(bg.dataset.speed) || 0.3;
+      const rect = bg.parentElement.getBoundingClientRect();
+      const offset = (rect.top - vh*0.5) * -speed;
+      bg.style.transform = 'translate3d(0,'+offset.toFixed(1)+'px,0)';
+    });
+    ticking = false;
+  }
+  function onScroll(){
+    if(!ticking){
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  update();
+})();
+
+/* ====== AUDIO TOGGLE — controls real BGM ====== */
+(function(){
+  const btn = document.getElementById('audioToggle');
+  const bgm = document.getElementById('bgm');
+  if(!btn || !bgm) return;
+
+  function paint(playing){
+    btn.classList.toggle('playing', playing);
+    btn.textContent = playing ? '\u266B' : '\u266A';
+    btn.setAttribute('aria-pressed', String(playing));
+    btn.setAttribute('data-tip', playing ? 'ปิดเพลง' : 'เปิดเพลง');
+  }
+  btn.addEventListener('click', ()=>{
+    // Immediately resume context + start playback inside the user-gesture handler
+    try{ Audio.ensureCtx(); }catch(e){}
+    if(Audio.isPlaying()){
+      Audio.pauseMusic();
+      paint(false);
+    } else {
+      try{
+        console.log('BGM play attempt');
+        const p = bgm.play();
+        if(p && p.then){
+          p.then(()=>paint(true)).catch(e=>{
+            console.log('BGM error:', e);
+            paint(false);
+          });
+        } else {
+          paint(true);
+        }
+      }catch(e){
+        console.log('BGM error:', e);
+        paint(false);
+      }
+    }
+  });
+  bgm.addEventListener('play', ()=>paint(true));
+  bgm.addEventListener('pause', ()=>paint(false));
+  bgm.addEventListener('ended', ()=>paint(false));
+})();
+
+/* ====== RSVP FORM SUBMIT ====== */
+(function(){
+  const form = document.getElementById('rsvpForm');
+  const btn = document.getElementById('rsvpSubmit');
+  const success = document.getElementById('rsvpSuccess');
+  const errEl = document.getElementById('rsvpError');
+  if(!form || !btn || !success) return;
+
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3d1fNGoOpEGrOe6NmKw4mC_enXxLoh00-JBriRSW6A8glikN2_Ap8kCX1Pbvlo00c/exec';
+  const BTN_TEXT_DEFAULT = btn.querySelector('.rs-text').textContent;
+
+  function showError(msg){ errEl.textContent = msg; }
+  function clearError(){ errEl.textContent = ''; }
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    clearError();
+    const EN = document.body.classList.contains('lang-en');
+
+    const data = new FormData(form);
+    const payload = {
+      name: (data.get('name')||'').toString().trim(),
+      guests: parseInt(data.get('guests')||'1', 10) || 1,
+      phone: (data.get('phone')||'').toString().trim(),
+      note: (data.get('note')||'').toString().trim(),
+    };
+
+    if(!payload.name){ showError(EN?'Please enter your full name':'กรุณากรอกชื่อ-นามสกุล'); form.querySelector('[name=name]').focus(); return; }
+    if(!payload.phone){ showError(EN?'Please enter your phone number':'กรุณากรอกเบอร์โทรศัพท์'); form.querySelector('[name=phone]').focus(); return; }
+    if(payload.guests < 1 || payload.guests > 10){ showError(EN?'Seats must be between 1 and 10':'จำนวนที่นั่งต้องอยู่ระหว่าง 1 ถึง 10'); return; }
+
+    const prevText = btn.querySelector('.rs-text').textContent;
+    btn.disabled = true;
+    btn.querySelector('.rs-text').textContent = EN ? 'Sending...' : 'กำลังส่ง...';
+
+    try{
+      await fetch(ENDPOINT, {
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(payload),
+      });
+      // no-cors = opaque response; treat as success
+      form.classList.add('sent');
+      success.hidden = false;
+      success.scrollIntoView({behavior:'smooth', block:'center'});
+    }catch(err){
+      console.log('RSVP error:', err);
+      showError(EN?'Something went wrong. Please try again.':'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง');
+      btn.disabled = false;
+      btn.querySelector('.rs-text').textContent = prevText;
+    }
+  });
+})();
+</script>
+
+<script>
+/* ====== LANGUAGE TOGGLE (TH ↔ EN) ====== */
+(function(){
+  const DICT = {
+    openBtn:       { th:'เปิดการ์ด', en:'Open Invitation' },
+    heroLabel:     { th:'งานมงคลสมรส', en:'The Wedding Celebration' },
+    badgeMonth:    { th:'December · ธันวาคม', en:'December 2027' },
+    cdSub:         { th:'นับถอยหลังสู่วันสำคัญ', en:'Counting down to the big day' },
+    lblDays:       { th:'วัน', en:'Days' },
+    lblHours:      { th:'ชม.', en:'Hours' },
+    lblMins:       { th:'นาที', en:'Minutes' },
+    lblSecs:       { th:'วินาที', en:'Seconds' },
+    venueTitle:    { th:'สถานที่จัดงาน', en:'The Venue' },
+    venueAddr:     { th:'878 ซอย 7 ถนนริมแม่น้ำเจ้าพระยา<br>ตำบลบ้านกล้วย อำเภอเมือง<br>จังหวัดชัยนาท 17000',
+                     en:'878 Soi 7, Chao Phraya Riverside Rd<br>Ban Kluai, Mueang District<br>Chainat 17000' },
+    venueTimeLabel:{ th:'งานเลี้ยงฉลองมงคลสมรส', en:'Wedding Reception' },
+    mapBtn:        { th:'เปิดแผนที่', en:'Open in Maps' },
+    storySub:      { th:'เรื่องราวของเรา', en:'How it all began' },
+    storyText:     { th:'จากวันแรกที่ได้พบกัน สู่วันที่เรา<br>เลือกเดินบนเส้นทางเดียวกัน<br>ด้วย<strong>ความรัก ความเข้าใจ</strong><br>และคำสัญญาที่จะดูแลกันตลอดไป',
+                     en:'From the first day we met, to the day<br>we chose to walk the same path —<br>with <strong>love and understanding</strong><br>and a promise to care for each other, always.' },
+    momentsSub:    { th:'ทุกช่วงเวลาที่เรามีกัน', en:'Every moment we share' },
+    momentsFoot:   { th:'— และอีกหลายความทรงจำที่กำลังจะเกิดขึ้น —', en:'— and many more memories yet to come —' },
+    familiesSub:   { th:'ด้วยความยินดีจากครอบครัว', en:'With blessings from our families' },
+    roleGroom:     { th:'เจ้าบ่าว', en:'The Groom' },
+    roleBride:     { th:'เจ้าสาว', en:'The Bride' },
+    rsvpTitle:     { th:'ร่วมเป็นเกียรติในงาน', en:'Kindly RSVP' },
+    rsvpText:      { th:'กรุณายืนยันการเข้าร่วมงาน<br>เพื่อเตรียมที่นั่งสำหรับท่านโดยเฉพาะ',
+                     en:'Kindly confirm your attendance<br>so we can reserve a seat just for you' },
+    lblName:       { th:'ชื่อ-นามสกุล <em>*</em>', en:'Full Name <em>*</em>' },
+    lblGuests:     { th:'จำนวนที่นั่ง <em>*</em>', en:'Seats <em>*</em>' },
+    lblPhone:      { th:'เบอร์โทรศัพท์ <em>*</em>', en:'Phone <em>*</em>' },
+    lblNote:       { th:'หมายเหตุ', en:'Note' },
+    submitText:    { th:'ยืนยันการเข้าร่วม', en:'Confirm Attendance' },
+    successTitle:  { th:'ได้รับการยืนยันแล้ว', en:'RSVP Confirmed' },
+    successSub:    { th:'ขอบคุณมากนะคะ 🎉', en:'Thank you so much 🎉' },
+    successMeta:   { th:'แล้วเจอกันที่งานนะคะ', en:'See you at the celebration' },
+    giftBtn:       { th:'ร่วมยินดีกับบ่าวสาว', en:'Celebrate With Us' },
+    giftNote:      { th:'สแกน QR Code เพื่อร่วมโอนเงินแสดงความยินดี<br>ขอบคุณจากใจ Top &amp; Dream',
+                     en:'Scan the QR code to send your blessing<br>With love, Top &amp; Dream' },
+    giftSave:      { th:'บันทึกรูปลงเครื่อง', en:'Save to device' },
+    footerVenue:   { th:'สุวรรณาริเวอร์ไซด์ชัยนาท · Thailand', en:'Suwanna Riverside · Chainat, Thailand' },
+  };
+  const PH = {
+    phName: { th:'กรุณากรอกชื่อและนามสกุล', en:'Enter your full name' },
+    phNote: { th:'แพ้อาหาร / ข้อความถึงคู่บ่าวสาว', en:'Allergies / a message to the couple' },
+  };
+  const TOGGLE_LABEL = { th:'English', en:'ภาษาไทย' };
+
+  const btn = document.getElementById('langToggle');
+  const label = document.getElementById('langToggleLabel');
+  let lang = 'th';
+  try{ const saved = localStorage.getItem('inviteLang'); if(saved === 'en' || saved === 'th') lang = saved; }catch(e){}
+
+  function apply(l){
+    lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k = el.getAttribute('data-i18n');
+      if(DICT[k] && DICT[k][l] != null) el.innerHTML = DICT[k][l];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+      const k = el.getAttribute('data-i18n-ph');
+      if(PH[k] && PH[k][l] != null) el.setAttribute('placeholder', PH[k][l]);
+    });
+    if(label) label.textContent = TOGGLE_LABEL[l];
+    document.body.classList.toggle('lang-en', l === 'en');
+    document.documentElement.lang = (l === 'en') ? 'en' : 'th';
+    // keep the RSVP submit button's "default" text in sync
+    const rs = document.querySelector('#rsvpSubmit .rs-text');
+    if(rs) window.__BTN_TEXT_DEFAULT = rs.textContent;
+    try{ localStorage.setItem('inviteLang', l); }catch(e){}
+  }
+
+  apply(lang);
+  if(btn) btn.addEventListener('click', ()=> apply(lang === 'th' ? 'en' : 'th'));
+})();
+</script>
+</body>
+</html>
+
+<style id="__om-edit-overrides">
+#hero >.hero-th-label >div:nth-child(2) { opacity: 0.1 !important }
+#hero >.hero-th-label >div:nth-child(2) { opacity: 0.01 !important }
+#hero >.hero-th-label >div:nth-child(2) { opacity: 1 !important }
+#hero >.hero-th-label >div:nth-child(2) { height: 7px !important }
+#hero >.hero-th-label >div:nth-child(2) { height: 75px !important }
+</style>
